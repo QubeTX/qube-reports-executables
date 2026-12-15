@@ -17,6 +17,12 @@ Rules:
 
 ## Index
 
+[0032](0032-hosted-mac-window-samples.md) measures delays across 170 actions
+per hosted Mac window and keeps each page, mode and prior verdict visible.
+
+[0031](0031-hosted-mac-responsiveness.md) separates hosted Mac response
+checks from physical Mac limits and preserves both results.
+
 [0019](0019-exact-candidate-ci-publication-barrier.md) requires the newest
 exact-revision CI result before publication and retains the late Intel refresh finding.
 

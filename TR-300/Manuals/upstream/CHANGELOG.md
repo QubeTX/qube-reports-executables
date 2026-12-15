@@ -5,7 +5,87 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [5.5.0] - 2026-12-13
+
+### Added
+
+- Show whole-device GPU utilization on macOS when a driver reading identifies one adapter unambiguously. Preserve missing values and legacy GPU names. (#macm6)
+
+### Changed
+
+- Windows Fast reads CPU inventory without initializing usage counters. Both modes count active logical processors across processor groups and can recover the processor name from the registry. (#perf55)
+- Windows Full overlaps the optional BitLocker query with GPU sampling. It waits up to one second from launch for ordinary users and two seconds when elevated, and accepts results already available after sampling. (#perf55)
+- Linux checks up to eight ancestors in procfs, uses kernel exit notifications for short commands where available and skips redundant firmware lookups when sysfs already supplied the values. (#perf55)
+- Batch Mac CPU topology keys and collect GPU activity alongside System Profiler. (#macm6)
+- Refresh the locked `pin-project-lite` dependency to 0.2.19 to replace a withdrawn release.
+
+## [5.4.2] - 2026-12-07
+
+### Fixed
+
+- Bind the Windows PowerShell installation to its receipt before staging either running command for replacement. Managed updates preserve the existing prefix, including when an emulated x64 installation selects native ARM64.
+- Update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649 and RUSTSEC-2026-0650.
+
+## [5.4.1] - 2026-12-07
+
+### Fixed
+
+- Build every Windows installer from the command pair in its matching portable archive. This preserves the x64 Global MSI’s ability to run without a separately installed Visual C++ runtime.
+- Recover the Corporate MSI or EXE update channel at a custom directory on Windows ARM64 using the registered Windows Installer product and destination.
+
+## [5.4.0] - 2026-12-07
+
+### Added
+
+- Add `tr300 gpu` and `report gpu` with per-adapter text and schema-versioned JSON diagnostics. Standard and startup reports can include attributed activity and temperature within their collection and display budgets.
+- Add native Windows ARM64 portable downloads and Global and Corporate MSI and EXE installers. Windows update selection accounts for the host architecture and existing installation channel.
+
+## [5.3.0] - 2026-12-01
+
+### Added
+
+- Cycle the manual and startup report modes with Left/Right from the settings screen. Within a list, Left/Right wraps the highlight and Enter selects the choice.
+
+## [5.2.0] - 2026-12-01
+
+### Changed
+
+- Open a full-screen, keyboard-driven account settings menu with `tr300 config` or `report --config`. Small terminals get a compact layout. Complete uninstall retains its separate path confirmation.
+
+## [5.1.0] - 2026-11-30
+
+### Added
+
+- Add an Auto startup setting that chooses Full in recognized local graphical
+  terminals and Fast over SSH, on text consoles, and in unknown sessions.
+
+### Changed
+
+- Full startup prints the complete report regardless of terminal height.
+
+## [5.0.0] - 2026-11-28
+
+### Added
+
+- Open account settings with `tr300 --config`, `tr300 config`, or either
+  form through `report`. Set the interactive default, enable or disable
+  auto-run, and select the startup collection mode. The menu also opens
+  the existing uninstall flow with a separate confirmation for complete removal.
+- Both command names accept `help` and `--help`. The reference and the
+  generated man pages include examples and v4 migration guidance.
+
+### Changed
+
+- `-f`, `--fast`, and `fast` select fast collection and fit table output to
+  the interactive terminal. Fast JSON and redirected reports keep their
+  existing layouts. Full remains the factory default.
+- The `--full` option was removed. Use the default report or select
+  **Show a full report** in settings. Long help includes migration guidance
+  for users and in-place updates from prior releases.
+
+### Fixed
+
+- Update the locked `url` dependency to 2.5.9 to address RUSTSEC-2026-0592.
 
 ## [4.5.1] - 2026-11-21
 

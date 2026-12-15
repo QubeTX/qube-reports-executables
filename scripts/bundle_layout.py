@@ -10,12 +10,18 @@ def platform_path(name):
     if len(package.parts) != 1 or not name.isascii() or not all(c.isalnum() or c in '-_.' for c in name):
         raise ValueError(f'Invalid release filename: {name}')
     command_type = 'Desktop' if '-gui-' in name else 'CLI'
-    if '-x86_64-pc-windows-msvc' in name or '-windows-x64-' in name or '-windows-x86_64.' in name:
+    if name.startswith('tr300-aarch64-pc-windows-msvc'):
+        windows = PurePosixPath('Windows/ARM64')
+    elif '-x86_64-pc-windows-msvc' in name or '-windows-x64-' in name or '-windows-x86_64.' in name:
+        windows = PurePosixPath('Windows/x64')
+    else:
+        windows = None
+    if windows:
         if package.suffix in ('.msi', '.exe'):
             edition = 'Corporate' if '-corporate' in name else 'Standard'
-            return PurePosixPath('Windows/x64', edition, package.suffix[1:].upper(), name)
+            return windows / edition / package.suffix[1:].upper() / name
         if name.endswith('.zip'):
-            return PurePosixPath('Windows/x64/Portable', command_type, 'ZIP', name)
+            return windows / 'Portable' / command_type / 'ZIP' / name
     if '-universal-apple-darwin' in name or '-macos-universal' in name:
         if package.suffix in ('.pkg', '.dmg'):
             return PurePosixPath('macOS/Universal/Standard', package.suffix[1:].upper(), name)

@@ -6,6 +6,79 @@ For the technical version with versions, file paths, and PR links, see [CHANGELO
 
 ---
 
+
+## December 13, 2026 — Desktop downloads
+
+**Fixed**
+
+- A missing build tool held up the desktop downloads. We fixed the packaging step and added a check so the faster network tests can reach people who use the installers.
+
+---
+
+## December 13, 2026 — Faster network checks
+
+**Improved**
+
+- Once a service responds, the report can move on. If it does not respond, the tool still checks both destinations before reporting a problem. Cancelling the scan stops those checks too.
+- The technician report runs more checks together while keeping the full packet-loss test. Speed tests still run separately.
+- On Windows, the report can collect driver details while other checks run. It looks up only the programs using network connections.
+- On Linux, connection details and counts come from the same reading. The Wi-Fi check can use the connected network without starting a search for nearby networks.
+
+---
+
+## December 10, 2026 — Mac network readings
+
+- The technician report reads Wi-Fi directly from the Mac. It shows how far the signal rises above background noise when the radio supplies both readings.
+- Macs that hide some network counters now show the traffic counts they can measure.
+- The report identifies the adapter used to reach the router and shows listening services that macOS lets the current user see.
+- Updated the component that reads network responses to handle malformed data safely.
+- The Mac release checks now read the full signing result before deciding whether a download is ready.
+
+## December 5, 2026 — Mac installation
+
+- Fixed a startup failure on Macs without Homebrew XZ. Running the shell installer again replaces both affected commands.
+
+## December 3, 2026 — Corporate Windows upgrades
+
+- If your IT team installed ND-300 in a custom folder, updating from an older version keeps both commands there. Setup asks for the folder if it cannot confirm where the existing copy belongs.
+- After future Windows updates, you can download the same installer again to repair the installation.
+
+## December 3, 2026 — Windows installer repair
+
+- If a Windows deployment tries to repair a copy that hasn't been installed, setup now explains how to install it. Previously, setup could stop with an unexpected error and a number.
+
+## December 2, 2026 — Technician shortcuts, reading guides and Windows updates
+
+- The report now shows when you can inspect the underlying measurements or print the finished report to your terminal. Either uppercase or lowercase works for those shortcuts.
+- The Unix manual now includes the same explanations of ping, loss, DNS and other readings you can open inside the report.
+
+- The Windows updater can keep your installation folder when its name contains a space. Previously, Windows could display its installer instructions and wait for someone to close them.
+
+## December 1, 2026 — Ping and clearer network reports
+
+- The standard and fast checks now show how long a ping took and how many destinations answered.
+- Technician reports put problems and key readings first. You can open a named section for measurements, inspect the underlying evidence, or bring up a guide when you want to understand a result.
+
+## December 1, 2026 — Live technician reports and Windows update progress
+
+- Browse technician readings while checks run. The report fits the terminal and keeps completed findings if time runs out.
+- Choose how your interactive reports look and whether to include a speed test.
+- See when a probe was unavailable or a connection changed. Connection quality grades now require load measurements in both directions.
+- Follow Windows update progress and verify that both installed commands are ready.
+
+## November 11, 2026 — Reduce repeated release work
+
+**Behind the scenes**
+
+- Let ordinary documentation edits finish with lightweight checks instead of rebuilding programs and retesting installers. Code and release changes keep their full checks, and a documentation-only result cannot authorize a release.
+- Build Windows installers from the verified release programs already produced, and reuse the installed security-checking tool between runs. Keep the integrity checks, installer tests, and checks for newly reported security problems.
+
+## November 11, 2026 — Restore complete Mac release delivery
+
+**Fixed**
+
+- Correct how the release process accesses protected Apple credentials so it can finish publishing the signed Mac installer. The earlier attempt published the command archives and Windows installers but stopped before the Mac package was ready. Signing keys retain their existing protections. Add a publishing-free check of the real credential handoff before delivery. Recover the existing release instead of publishing another product version for this packaging-only issue.
+
 ## November 10, 2026 — Safer repairs and verified build tools
 
 **Security**

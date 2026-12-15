@@ -5,7 +5,92 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.2.2] - 2026-12-13
+
+### Fixed
+
+- Ship the 4.2.1 performance changes in desktop installers. The Windows runner lacked unzip during the 4.2.1 build, after crates.io publication. Extract only dist.exe from the hash-verified cargo-dist ZIP using Python and test the real download on Windows Server 2022 before tagging.
+
+## [4.2.1] - 2026-12-13
+
+### Improved
+
+- Finish each outbound service check on the first successful connection and report the responding endpoint. Keep retries and wait for both endpoints before reporting a negative result. Cancelling a scan now drops the remaining connection checks.
+- Run sustained loss, route and path MTU measurements alongside independent technician checks, between the speed test and bufferbloat load. Preserve all probe counts and timeouts.
+- On Windows, collect driver metadata alongside the technician checks and limit process refreshes to the names of socket owners.
+- On Linux, use one numeric TCP/UDP socket snapshot for connections, listeners and TCP state counts, with standalone fallbacks. Read NetworkManager's active Wi-Fi entry without requesting a rescan.
+
+## [4.2.0] - 2026-12-10
+
+### Added
+
+- Technician Wi-Fi diagnostics on macOS now read the connected radio through CoreWLAN. Signal and noise readings from the same observation provide an optional signal-to-noise ratio in text, the live workspace and JSON. A bounded system profiler fallback supports unavailable native readings.
+
+### Fixed
+
+- Include the selected interface with gateway measurements. Use visible process sockets when macOS withholds its TCP table, and omit an unavailable ARP inventory.
+- Require serde_json 1.0.157 for three RustSec fixes and refresh the yanked pin-project-lite lockfile entry.
+- Make the macOS release scripts check captured architecture, signing and Gatekeeper output without short-reading a pipeline under Bash pipefail.
+- Report available UDP and ICMP statistics when macOS suppresses cumulative TCP counters. ICMP output histograms account for replies as well as errors.
+
+## [4.1.5] - 2026-12-05
+
+### Fixed
+
+- Statically link liblzma into the macOS release binaries. Both Apple Silicon and Intel archive checks now reject dependencies outside the macOS system libraries and frameworks.
+
+## [4.1.4] - 2026-12-03
+
+### Fixed
+
+- A Corporate MSI major upgrade now keeps a verified custom installation folder when an older updater omits the destination. Setup asks for the existing folder if it cannot verify ownership.
+- Both Windows MSI updaters stage the package under its published filename. Windows Secure Repair can then use a fresh download of that release after the temporary source has been removed.
+
+## [4.1.3] - 2026-12-03
+
+### Fixed
+
+- Both Windows MSIs now reject a repair of an uninstalled product before changing the machine. Installation helpers run only when Windows selects the ND-300 executable, preventing error 2753.
+
+## [4.1.2] - 2026-12-02
+
+### Fixed
+
+- Accept both cases for the technician Raw and Print shortcuts. Show Raw when the selected section has measurements and Print when the report can be sent to terminal scrollback.
+- Include the missing nd300-explain(1) manual in release archives and the crate. It contains the same eight offline guides as the CLI and the technician workspace.
+
+- Quote the registered installation directory as the value of the MSI public property when updating. Windows Installer can now parse Global and custom install paths containing spaces.
+
+## [4.1.1] - 2026-12-01
+
+### Changed
+
+- Show measured ICMP ping and responding-host coverage in standard and fast reports. Keep missing measurements distinct from zero latency.
+- Group technician findings by connection, performance and reachability. Show named interfaces, destinations and services, bound large inventories, and provide raw evidence on demand. Print a compact technician report by default, with the expanded export available through `--plain --verbose`.
+- Add offline interpretation guides through `nd300 explain [topic]` and contextual help from each technician section.
+
+## [4.1.0] - 2026-12-01
+
+### Added
+
+- Added a responsive live technician workspace, section search, printing to scrollback and account settings. Added `--plain`, `--tui`, `--speed` and `config` / `--config`.
+- Retain completed technician checks at the wall-clock deadline and identify measurements interrupted by an observed path change. Interface and route consumers share timestamped topology inputs.
+
+### Fixed
+
+- Distinguish unavailable ping probes from measured packet loss. Require observed transfer and valid latency samples for bufferbloat grades. Use the shared Methodology v5 speed display in printed technician reports.
+- Supervise MSI updates with elapsed progress and action logs, and verify both installed executables. Update locked URL and QUIC dependencies for current RustSec advisories.
+
+### Development
+
+- Classify complete PR/main change sets with a conservative documentation allowlist; retain required lightweight checks while skipping expensive compilation, replay and native installer qualification for docs-only changes. Require positive exact-source full-CI evidence before crate publication or tag qualification, preserving explicit release/repair checks.
+- Reuse the exact tag/source verified Windows archive for release installer add-ons instead of recompiling its binary pair. Retain checksum, provenance, binary-version, immutable-asset and complete-inventory checks, with a read-only validation mode before publication.
+- Pin and cache cargo-audit's executable by version, host and Rust toolchain, validate its version on use, and continue refreshing current advisories and running the audit on every full-validation CI run.
+
+### Fixed
+
+- Declare and forward only the seven named Apple credentials when the tag workflow calls the reusable macOS installer workflow. Add a manual, protected-main preflight that exercises the actual reusable handoff and disposable-package signing on both native platforms without publishing. Keep credentials in the protected `apple-signing` environment, with exact-source qualification and no broad inheritance.
+- Withdraw the unpublished 4.0.3 preparation. Complete the four missing 4.0.2 Mac assets through its existing exact-tag repair workflow; preserve every previously published tag and file. Workflow-only delivery recovery does not require rebuilding the product or publishing another crate version.
 
 ## [4.0.2] - 2026-11-10
 

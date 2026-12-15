@@ -1,6 +1,6 @@
 # Install the QubeTX offline toolkit
 
-This November 24, 2026 snapshot contains TR-300 4.5.1, ND-300 4.0.2 with SpeedQX, and SD-300 4.1.0 with its desktop app. You can install any one tool independently.
+This December 15, 2026 snapshot contains TR-300 5.5.0, ND-300 4.2.2 with SpeedQX, and SD-300 4.2.2 with its desktop app. You can install any one tool independently.
 
 1. Download the ZIP and its checksum on a connected computer. [Check the download and extracted files](README.md#verify-the-download).
 2. Extract the whole ZIP. Open `index.html` for the local file picker, or open `TR-300/`, `ND-300/`, or `SD-300/`.
@@ -8,13 +8,16 @@ This November 24, 2026 snapshot contains TR-300 4.5.1, ND-300 4.0.2 with SpeedQX
 
 ## Windows
 
-All three tools target Windows x64. Under your tool’s `Windows/x64/` folder, choose **Standard** (called Global by the publisher) to install for all users with administrator approval, or **Corporate** for a current-user installation. Both editions offer MSI and EXE. Pick one format. For upgrades, match the edition and format already installed.
+Choose `Windows/x64/` on Intel or AMD computers. TR-300 also has a native `Windows/ARM64/` folder for Windows on Arm. Check **Settings → System → About → System type** if unsure.
+
+In the matching folder, choose **Standard** (called Global by the publisher) to install for all users with administrator approval, or **Corporate** for a current-user installation. Both editions offer MSI and EXE. Pick one format. For upgrades, match the edition and format already installed.
 
 SD-300 Desktop requires the Microsoft Visual C++ x64 runtime. If the DLL is missing, the Windows command guides open the local runtime installer from the extracted toolkit. Installing this system prerequisite can require administrator approval, including for a Corporate or portable desktop deployment. IT can provision it in advance using the [local runtime commands](SD-300/Windows/x64/Runtime/README.md). The CLI runs independently. On Windows N, provision the matching Windows Media Feature Pack from your organization's Windows offline servicing media before using the desktop app.
 
 | Corporate MSI commands | Corporate EXE commands |
 | --- | --- |
-| [TR-300 MSI](TR-300/Windows/x64/Corporate/MSI/README.md) | [TR-300 EXE](TR-300/Windows/x64/Corporate/EXE/README.md) |
+| [TR-300 Arm MSI](TR-300/Windows/ARM64/Corporate/MSI/README.md) | [TR-300 Arm EXE](TR-300/Windows/ARM64/Corporate/EXE/README.md) |
+| [TR-300 x64 MSI](TR-300/Windows/x64/Corporate/MSI/README.md) | [TR-300 x64 EXE](TR-300/Windows/x64/Corporate/EXE/README.md) |
 | [ND-300 MSI](ND-300/Windows/x64/Corporate/MSI/README.md) | [ND-300 EXE](ND-300/Windows/x64/Corporate/EXE/README.md) |
 | [SD-300 MSI](SD-300/Windows/x64/Corporate/MSI/README.md) | [SD-300 EXE](SD-300/Windows/x64/Corporate/EXE/README.md) |
 

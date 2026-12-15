@@ -4,6 +4,12 @@ All notable changes to the `qube-reports-executables` distribution repository ar
 
 ---
 
+## [4.1.0] - 2026-12-15
+
+- Refresh the installer and portable archives, manuals, release notes and command guides to TR-300 5.5.0, ND-300 and SpeedQX 4.2.2, and SD-300 4.2.2.
+- Include all five TR-300 Windows ARM64 packages. Validate both native installer formats and editions for each Windows architecture.
+- Group the local installer list by platform and improve phone navigation and file labels.
+
 ## [4.0.2] - 2026-11-24
 
 - Generate one PowerShell or shell command per offline install option, including SD-300 runtime setup and DMG cleanup. The verifier also recognizes the previous multiline guide format.

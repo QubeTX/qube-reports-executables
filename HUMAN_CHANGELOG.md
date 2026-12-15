@@ -1,5 +1,12 @@
 # Human Changelog
 
+## December 15, 2026
+
+**Improved**
+
+- The updated tools and matching manuals work together when you take them to a computer without internet.
+- The machine report now includes Windows on Arm downloads. Open the section for your system to find the right file more easily on a phone.
+
 ## November 24, 2026 — One-paste installs
 
 - Open the folder for your installer, paste one line into your terminal, and press Enter. The same line handles any setup steps needed for that option.

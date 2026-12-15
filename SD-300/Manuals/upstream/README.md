@@ -22,6 +22,12 @@ to show the newest capture. F explains findings and their evidence. Process sort
 c (CPU), M (memory), p (PID), n (name), with s reversing direction. Esc closes transient
 panels or clears a filter before quitting. Charts preserve unobserved intervals as gaps.
 
+User Mode leads with a status and a suggested next step. The Overview keeps important
+findings visible while you filter the list. On Processes, a shortened name shows both
+ends. Search still matches the full name. Press Enter to read it in the inspector.
+The **[FOCUSED]** label means the scroll keys now move through the details.
+Enter or Esc returns to the list. Technician Mode keeps sample timing in the header.
+
 Optional terminal preferences live in the settings document's independent `tui` object:
 `mouse_enabled` (false), `reduced_motion` (true), `ascii` (false), `no_color` (false).
 `NO_COLOR`, `SD300_ASCII`, and `TERM=dumb` are also honored. GUI preferences do not change
@@ -196,7 +202,7 @@ Navigate between 9 sections using number keys:
 
 | # | Section | User Mode | Technician Mode |
 |---|---------|-----------|-----------------|
-| 1 | **Overview** | Resource cards in the app; system dashboard in the terminal | Identity, resource readings, top processes and findings |
+| 1 | **Overview** | Resource cards in the app and a system dashboard in the terminal | Identity, resource readings, top processes and findings |
 | 2 | **CPU** | Load status, sparkline | Per-core bars, frequency, process table |
 | 3 | **Memory** | Usage summary, top consumers | RAM/Swap sparklines, process table |
 | 4 | **Disk** | Drive health, space usage | Mount table, filesystem details |
@@ -205,6 +211,10 @@ Navigate between 9 sections using number keys:
 | 7 | **Processes** | Running apps in plain language | Sortable process table with scroll |
 | 8 | **Thermals** | Temperature, fans, battery | Sensor table, fan RPM, battery details |
 | 9 | **Drivers** | Device health overview | Driver versions, dates, service status |
+
+Mac Overview fits up to eight cards in two rows on a wide window. Select a card
+to inspect storage, network traffic, cooling or another reading. The activity
+chart compares CPU and memory use. Only readings the Mac reports appear.
 
 ### Live Updates
 
@@ -308,11 +318,12 @@ background process.
 
 The GUI provides keyboard navigation, visible focus, text equivalents for
 charts, reduced motion, and an internally audited semantic tree on every target.
-With the pinned Native SDK 0.5.4, individual retained canvas controls reach the
-operating-system accessibility tree on macOS only; Windows and Linux expose the
-named application canvas but not its child controls. Use the unchanged terminal
-UI when system screen-reader navigation is required on those platforms. This is
-a documented SDK limitation, not a successful Windows/Linux screen-reader claim.
+On Mac, use the native sidebar or Command–1 through Command–9 to change sections.
+Command–F focuses the reading filter. Open Inspector for a reading's details.
+The Thermals page shows the temperatures supplied by your hardware and fan
+speed as a percentage when the fan reports its maximum, with RPM in Inspector.
+Windows and Linux expose the named application canvas to system screen readers.
+Their terminal interface supports navigation through individual readings.
 
 ## Keybindings
 
@@ -354,16 +365,21 @@ projections so a slow renderer cannot create work backlog. In a visible window,
 fast-topic samples must reach the GUI at least once per second after renderer
 optimization; hidden/tray mode may coalesce work to the summary data it needs.
 Release builds must pass Native SDK strict checks, lifecycle and compatibility
-matrices, path-leak
-scans, and foreground/hidden/soak performance tests. The v3 budgets are at most
-2% of one logical core foreground, 1% hidden/tray, 150 MiB working set/RSS,
-300 MiB private memory/commit, 16.7 ms frame-time p95, and 50 ms input-response
-p95 outside explicit scans, with no unbounded history, event, log, or memory
-growth. For 4.0.0 only, the operator approved 4% foreground CPU, 3% hidden CPU,
-200 MiB RSS, and frame/input p95 up to 100 ms; private memory and the 100 ms
-ordinary-refresh maximum are unchanged. The [original goals](docs/next-version-targets.md)
-automatically return for the next version. Retained reports distinguish original
-target verdicts from the approved release policy.
+matrices, path-leak scans and short performance checks. Each CPU check
+measures 45 seconds of terminal use, the visible app or the hidden app.
+On Mac and Windows, each check allows 15 seconds for startup. The
+[Mac report](docs/adr/0030-mac-terminal-cpu.md) also shows CPU from launch
+and counts peak memory from launch. Linux measures from launch. Reports show
+the [original goals and release limits](docs/next-version-targets.md).
+On macOS, [page response checks](docs/adr/0029-mac-page-response.md) measure
+how long it takes to see the selected page. Live updates keep their own drawing limit.
+On [GitHub-hosted Macs](docs/adr/0032-hosted-mac-window-samples.md), we
+check each page and mode and count delays across all 170 actions in each
+window. At least 95% must finish within 102 ms. Only one can take more than
+250 ms and none can take more than 500 ms. Local Mac tests keep their
+stricter limits.
+The Mac navigation results accepted for 4.2.0 appear in
+[ADR 0027](docs/adr/0027-macos-420-release-decision.md).
 
 Qualified release assets include SHA-256 sidecars, an SPDX SBOM, and GitHub
 artifact attestations. After a public release, verify a downloaded asset with:
@@ -380,7 +396,7 @@ eliminate Windows SmartScreen warnings.
 
 - **Windows**: authoritative Setup API/Config Manager driver health, memory-module inventory, multi-GPU inventory and NVIDIA telemetry, display topology/brightness, physical-disk health and explicit reliability availability, battery/power state, hardware identity, native network link state/speed, hardware-monitor WMI bridges, and guarded read-only Dell AWCC thermal enumeration
 - **Linux**: sysfs-based driver scanning, PCI device enumeration, ALSA audio detection
-- **macOS**: bounded `system_profiler`/`diskutil`/network fallbacks plus `sysinfo`; the current implementation does not yet expose the full native hardware capability discovered on real M2 hardware
+- **macOS** reads processor groups, displays, sound devices, network ports and input devices through native system services. Thermals groups the available sensors, including the storage temperature on Macs with a readable NVMe health log, and reports thermal pressure. Fans show a percentage of their reported maximum speed when available. Open a reading to inspect its source and measured value.
 
 `sd300 snapshot --json` provides a noninteractive, privacy-redacted diagnostic
 record; `sd300 capabilities --json` distinguishes available, unavailable,

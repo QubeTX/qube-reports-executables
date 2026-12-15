@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "bundle_version": "4.0.2",
+  "bundle_version": "4.1.0",
   "guide_format": "single-line",
-  "snapshot_date": "2026-11-24",
+  "snapshot_date": "2026-12-15",
   "products": [
     {
       "id": "TR-300",
       "repo": "QubeTX/qube-machine-report",
-      "tag": "v4.5.1",
-      "commit": "55650b8ef9dfd4ef1dd2d53d33da7000a5f0c441",
+      "tag": "v5.5.0",
+      "commit": "cd3c58bfc26a429b0ca1be8cee67fbce7d00c98a",
       "commands": [
         "tr300",
         "report"
@@ -16,6 +16,11 @@
       "license": "LICENSE",
       "assets": [
         "tr300-aarch64-apple-darwin.tar.xz",
+        "tr300-aarch64-pc-windows-msvc-corporate-setup.exe",
+        "tr300-aarch64-pc-windows-msvc-corporate.msi",
+        "tr300-aarch64-pc-windows-msvc-setup.exe",
+        "tr300-aarch64-pc-windows-msvc.msi",
+        "tr300-aarch64-pc-windows-msvc.zip",
         "tr300-aarch64-unknown-linux-gnu.tar.xz",
         "tr300-universal-apple-darwin.dmg",
         "tr300-universal-apple-darwin.pkg",
@@ -32,8 +37,8 @@
     {
       "id": "ND-300",
       "repo": "QubeTX/qube-network-diagnostics",
-      "tag": "v4.0.2",
-      "commit": "ceb10bf6e5818a36200c8292c78c3202160de864",
+      "tag": "v4.2.2",
+      "commit": "1796ed2d25e5a590a76852f70f379f6b9ffff70a",
       "commands": [
         "nd300",
         "speedqx"
@@ -57,8 +62,8 @@
     {
       "id": "SD-300",
       "repo": "QubeTX/qube-system-diagnostics",
-      "tag": "v4.1.0",
-      "commit": "1d66a461b3e499e067b6c15658b04a8cde89671d",
+      "tag": "v4.2.2",
+      "commit": "5cbcf2b499444ecf45ae8b9db95f176efed5d23a",
       "commands": [
         "sd300"
       ],

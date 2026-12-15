@@ -45,7 +45,8 @@ The high-level collection/report APIs remain available.
   explicit CPU-load, frequency, disk, and memory value definitions
 - Read-only ordinary reports with explicit, collision-safe Markdown saving via
   `-r`/`--report`/`-s`/`--save`
-- Fast mode (`--fast`) for sub-second auto-run startup
+- Fast mode (`-f`, `--fast`, or `fast`) fits the report to your interactive terminal
+- Account settings for the default report, startup report and auto-run
 - A real PATH-level `report` command installed beside `tr300`; both names
   support the same reporting options and install/update/uninstall actions
 - Thermal reporting (`CPU TEMP` / `GPU TEMP`): Linux reads hwmon package/SoC sensors with a cpu/soc thermal-zone fallback (Raspberry Pi SoC temperature included), Windows reports discrete NVIDIA GPU temperature via the driver tool when an NVIDIA adapter is present; rows appear in both fast and full runs and omit themselves when no trusted sensor exists
@@ -96,6 +97,10 @@ the `shell-installer` channel. On macOS, a fresh shell install can supersede an
   managed/Cargo binary and receipt. Linux has no competing native package
   channel.
 
+On Apple Silicon Macs, both `tr300` and `report` run natively as ARM64 binaries
+without Rosetta 2. Run `tr300` to check. The `ARCH` row reads `arm64` on a
+native run.
+
 These public commands and asset names never contain a version. Each downloaded
 wrapper is nevertheless bound to its immutable release tag and downloads the
 exact cargo-dist installer and archive from that tag.
@@ -137,6 +142,13 @@ have admin rights but still need to install software.
 |---|---|---|
 | MSI | [tr300-x86_64-pc-windows-msvc-corporate.msi](https://github.com/QubeTX/qube-machine-report/releases/latest/download/tr300-x86_64-pc-windows-msvc-corporate.msi) | IT can push this via Intune assignment; works under AppLocker / managed-installer policy when allowlisted. |
 | EXE | [tr300-x86_64-pc-windows-msvc-corporate-setup.exe](https://github.com/QubeTX/qube-machine-report/releases/latest/download/tr300-x86_64-pc-windows-msvc-corporate-setup.exe) | Familiar `setup.exe` for end users on restricted machines. |
+
+On Windows ARM64, choose the matching native package. Corporate installs for one account. Global installs for all users. Older x64 installations can be upgraded using the ARM64 installer for the same edition and format. For a portable copy, extract the ARM64 ZIP and keep both commands together.
+
+| Windows ARM64 | MSI | Setup EXE |
+| --- | --- | --- |
+| Corporate | [Download MSI](https://github.com/QubeTX/qube-machine-report/releases/latest/download/tr300-aarch64-pc-windows-msvc-corporate.msi) | [Download EXE](https://github.com/QubeTX/qube-machine-report/releases/latest/download/tr300-aarch64-pc-windows-msvc-corporate-setup.exe) |
+| Global | [Download MSI](https://github.com/QubeTX/qube-machine-report/releases/latest/download/tr300-aarch64-pc-windows-msvc.msi) | [Download EXE](https://github.com/QubeTX/qube-machine-report/releases/latest/download/tr300-aarch64-pc-windows-msvc-setup.exe) |
 
 Same channel-choice rule as the Global Edition. If WDAC / AppLocker blocks
 both, your only options are the bare-EXE path below or asking IT to allowlist
@@ -206,7 +218,7 @@ Apple Silicon and Intel runners require Apple Notary Service acceptance, staple
 and Gatekeeper-check the candidate PKG and DMG, install the PKG directly, run its
 report/lifecycle checks, and verify uninstall contents. The real public updater
 matrix, immutable-v4.1.x compatibility bridge, and published Linux/macOS smokes
-run only after the exact 34-asset release is public. A physical Mac is optional
+run after the complete 44-asset release is public. A physical Mac is optional
 visual testing, not a release gate.
 
 Releases also retain a signed compatibility DMG containing the byte-identical
@@ -231,7 +243,7 @@ For older two-command packages, remove the two files under `/usr/local/bin` and 
 <details>
 <summary>Windows — bare EXE (no installer, no PATH modification)</summary>
 
-Download [tr300-x86_64-pc-windows-msvc.zip](https://github.com/QubeTX/qube-machine-report/releases/latest/download/tr300-x86_64-pc-windows-msvc.zip),
+Download the [Windows ARM64 ZIP](https://github.com/QubeTX/qube-machine-report/releases/latest/download/tr300-aarch64-pc-windows-msvc.zip) or [tr300-x86_64-pc-windows-msvc.zip](https://github.com/QubeTX/qube-machine-report/releases/latest/download/tr300-x86_64-pc-windows-msvc.zip),
 extract `tr300.exe` and `report.exe`, and keep them together anywhere you can write to (your Desktop, a
 USB stick, `C:\bin`, etc.). Run by typing the full path or by adding the
 containing directory to your PATH manually. Useful for portable use, USB
@@ -273,13 +285,23 @@ cargo build --release
 # Display system report without creating a report file (default)
 tr300
 
-# Equivalent PATH command (same full report by default)
+# Equivalent PATH command (Full with default settings)
 report
 
-# Fast report / JSON / explicit full report
-report --fast
+# Fast report fitted to the current terminal
+report fast
+tr300 -f
+
+# Graphics activity and available sensors
+tr300 gpu
+report gpu --json
+
+# JSON for scripts
 report --json
-report --full
+
+# Open the same configuration menu with either command
+tr300 --config
+report config
 
 # Either name supports maintenance
 report update
@@ -322,6 +344,18 @@ tr300 --uninstall
 # Show help
 tr300 --help
 ```
+
+## GPU diagnostics
+
+Run `tr300 gpu` or `report gpu` for a snapshot of each graphics adapter. Use `tr300 gpu --json` to get a versioned `gpus` array. A supported idle counter reads zero. Missing counters are omitted from text and represented by `null` in JSON.
+
+| Platform | Readings available when the driver supports them |
+| --- | --- |
+| Windows x64 and ARM64 | Adapter model, driver, dedicated and shared memory, busiest-engine activity, and supported driver sensors. NVIDIA adds VRAM, power, clocks and clock limits. |
+| Linux x64 and ARM64 | PCI and DRM adapter identity, AMD busy percentage, VRAM and sensors, Intel graphics clocks, and NVIDIA driver readings. ARM platform GPUs can report their driver even without sensors. |
+| macOS on Intel and Apple Silicon | GPU model, reported core count, Metal support, displays, and dedicated or unified memory information. Device-wide utilization appears when a driver reading matches exactly one adapter. |
+
+The regular report can include activity and temperature beside the corresponding GPU. Startup fits a short reading to the terminal. On hybrid machines several GPUs can be busy at the same time. For Windows, the busiest-engine reading and the NVIDIA driver utilization reading have different sampling windows.
 
 ## Example Output
 
@@ -370,6 +404,7 @@ exclusive with each other and with the legacy action flags.
 | `update` | Check for updates and install the latest version |
 | `install` | Configure the optional shell-profile auto-run block |
 | `uninstall` | Remove the profile block, or choose Complete for both commands and an exact matching managed receipt |
+| `help` | Show the full command reference and examples |
 
 | Option | Description |
 |--------|-------------|
@@ -377,15 +412,15 @@ exclusive with each other and with the legacy action flags.
 | `--json` | Output in JSON format |
 | `-t, --title <TITLE>` | Custom title for the report header |
 | `--no-color` | Disable colored output |
-| `--startup` | Fit a fast local or SSH report to the current interactive terminal |
-| `--fast` | Fast mode: skip slow collectors for quick auto-run |
-| `-f, --full` | Explicit full collection (already the default; conflicts with `--fast`) |
+| `--startup` | Preview the configured startup report in the current interactive terminal |
+| `-f`, `--fast`, `fast` | Use fast collection and fit the table to your interactive terminal |
+| `--config`, `config` | Open the interactive account settings menu |
 | `-r, -s, --report, --save` | Save this full table report as Markdown in Downloads |
 | `--no-elevation-hint` | Suppress the optional Linux `sudo` detail hint |
 | `--update` | Legacy flag form of `tr300 update` |
 | `--install` | Legacy flag form of `tr300 install` |
 | `--uninstall` | Legacy flag form of `tr300 uninstall` |
-| `-h, --help` | Print help information |
+| `-h, --help` | Print brief or full help |
 | `-V, --version` | Print version information |
 
 The packaged `report` command accepts every option and action in this table,
@@ -394,8 +429,34 @@ Windows, macOS, and Linux. Keep `report` beside `tr300`; it delegates only to
 that exact adjacent payload, never to a PATH-resolved executable. Both names
 show the same help and version text and propagate the same exit status.
 
-`tr300 config` is not a command. Configuration remains CLI-driven; passing the
-word `config` is rejected as an invalid action.
+Use `tr300 help`, `tr300 --help`, `report help`, or `report --help` for the
+full reference and examples. Unix manual pages are provided as `tr300(1)`
+and `report(1)`.
+
+### Terminal settings
+
+Run `tr300 --config`, `tr300 config`, `report --config`, or `report config`
+to open the full-screen settings menu. Use Up/Down to move between settings. On **Default report**
+or **Auto-run report mode**, Left/Right cycles through the values and saves each
+change immediately. Enter opens the list instead. In a list, Left/Right wraps
+through the choices and Enter applies the highlighted choice. Esc goes back or
+closes the menu, and `q` exits from any screen. Terminals
+configured with `TERM=dumb` use numbered prompts.
+
+- **Default report** starts at Full and can be switched to Fast for interactive
+  runs of `tr300` and `report`. Choose **Show a full report** for a one-time full table.
+- **Auto-run** enables, repairs, or disables the startup report for your account.
+- **Auto-run report** offers **Fast**, **Full**, and **Auto**. Fast is the
+  initial setting and fits the screen. Full prints the complete table even
+  when it scrolls. Auto uses Full in recognized local graphical terminals and
+  Fast in SSH sessions, text consoles, and unrecognized terminals.
+  Run `tr300 --startup` to preview the choice in your current session.
+- **Uninstall options** offers auto-run removal and confirmed complete removal.
+
+JSON, redirected output, and explicit Markdown saves keep their usual formats.
+Use `-f`, `--fast`, or `fast` to select Fast for JSON or redirected output.
+Use `tr300 --report` to save a complete Markdown report, or `tr300 --json` to
+export all reported fields as JSON.
 
 ## Self-Update
 
@@ -416,6 +477,12 @@ executable by its trusted system-directory path rather than selecting a
 PowerShell executable from the current directory or `PATH`.
 Managed Windows installers also verify the downloaded archive before extraction
 and restrict installer module loading to the trusted PowerShell installation.
+
+If a PowerShell-managed 5.3.0 or 5.4.1 installation reports that it restored
+the old executable because the receipt was unavailable, run the official
+PowerShell installer linked in the update output. If you originally chose a
+custom managed folder, set `TR300_INSTALL_DIR` to that same prefix first.
+The installer selects native commands on Windows on Arm. Afterward, use `tr300 --version` and `report --version` to verify the update.
 
 **Fresh install and update are different operations.** A CLI update is
 latest-only and preserves its proven channel. A fresh installer expresses a new
@@ -546,9 +613,10 @@ protected, exact-source workflows:
   aliases. A fresh publisher creates a **private 24-asset draft**; it never
   exposes a partial stable release. The cargo-dist config permits the reviewed
   workflow/MSI customizations with `allow-dirty = ["ci", "msi"]`.
-- `Windows Installers` adds the Corporate MSI and both Global/Corporate Inno
-  EXEs plus their sidecars through a fresh publisher, producing a private
-  30-asset candidate. `Windows Installer Validation` freezes those exact bytes,
+- `Windows Installers` assembles the Global and Corporate MSI and setup EXE
+  for both x64 and ARM64. The x64 setup EXEs use Inno Setup. Each native ARM64
+  setup EXE carries its edition’s MSI. A fresh publisher adds these eight
+  installers and their checksums to the draft, producing a private 40-asset candidate. `Windows Installer Validation` freezes those exact bytes,
   runs authenticated direct prior-to-candidate install/transition/uninstall
   checks while public `latest` remains unchanged, and emits immutable acceptance
   evidence.
@@ -556,7 +624,7 @@ protected, exact-source workflows:
   the Windows acceptance proof, builds/signs/notarizes the universal direct PKG
   and compatibility DMG, and exercises both on native Apple Silicon and Intel.
   Its sole fresh finalizer rechecks every accepted byte, adds four assets, and
-  is the only workflow allowed to publish the exact 34-asset release. Only then
+  is the only workflow allowed to publish the exact 44-asset release. Only then
   do the real public updater matrix and published Linux/macOS smokes run. A
   physical Mac remains an optional visual smoke test, not a release dependency.
 
@@ -574,7 +642,9 @@ Administrator on Windows) and exposes that fact to JSON consumers.
 - **Linux, elevated** — available `dmidecode` details render inline.
 - **Windows and macOS** — no blanket elevation promise is shown. Optional
   BitLocker/FileVault data is reported when the OS exposes it; a missing value
-  does not prove that Administrator or `sudo` would fix the probe.
+  does not prove that Administrator or `sudo` would fix the probe. On Windows,
+  Full waits up to one second for BitLocker, or two seconds when elevated.
+  A late response can leave the field blank.
 
 To opt out of the hint, run `tr300 --no-elevation-hint` (or wire the flag into your
 shell alias). The hint is rendered with ANSI dim, so respects `--no-color` as well.
@@ -584,11 +654,11 @@ The JSON output exposes this state under top-level keys `elevated` and
 
 ## Terminal startup reports
 
-Thin rules separate groups of related facts when the terminal has room. Short panes give those rows to the highest-priority facts and the prompt.
+Startup uses Fast by default. For a complete table at any window size, choose Full in `tr300 config`. Choose Auto for Full in recognized local graphical terminals and Fast over SSH, on text consoles, or in unknown terminals.
 
 The recommended managed installer configures both commands on your account’s PATH and enables the startup report. Windows Global and the macOS PKG enable it machine-wide. Windows Corporate, portable copies and Cargo installations can opt in by running `tr300 install` as the user. Open a fresh terminal after installing so it inherits the updated PATH.
 
-Each new interactive terminal or SSH login shows a fast report for the machine running TR-300. Locally, it prioritizes hardware, memory and disk. Over SSH it prioritizes hostname, the address reached on the server, and battery state. Short panes show fewer rows. The display reserves four rows for the prompt and shell messages. A terminal that cannot supply its size gets a short hostname line. Run `report` for the full table or `report --json` for scripts.
+The Fast report describes the machine running TR-300. Locally, it prioritizes hardware, memory and disk. Over SSH it prioritizes hostname, the address reached on the server, and battery state. Short panes show fewer rows. The display reserves four rows for the prompt and shell messages. A terminal that cannot supply its size gets a short hostname line. Run `report --json` for scripts or `report --save` to save a complete Markdown report.
 
 To turn startup off for your account, run `tr300 uninstall` and choose **Remove auto-run only**. The preference survives repairs, upgrades, and machine-wide hooks. Run `tr300 install` to re-enable it. Both commands remain available on PATH.
 

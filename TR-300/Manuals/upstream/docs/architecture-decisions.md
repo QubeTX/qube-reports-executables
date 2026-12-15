@@ -89,6 +89,19 @@ The startup report must fit on opening a default terminal, a small split pane or
 
 Windows Global and the macOS PKG own machine-wide startup. The managed installers configure the installing account. Windows Corporate, Cargo and portable users can opt in with `tr300 install`. An account preference survives machine hooks and installer repairs. Hooks must be quiet in noninteractive shells and display once per terminal, including new SSH pseudo-terminals. User-owned configuration outside the marked sections must survive installation and removal.
 
+In v5, interactive Fast commands also use the startup renderer. The manual
+default and startup mode are separate per-account preferences with defaults of
+Full and Fast. The menu uses the existing startup enrollment and opt-out path.
+It stores each mode preference independently so updating one setting preserves
+the other. JSON, redirected reports, and Markdown keep their established layouts.
+
+Full startup uses the regular report renderer so terminal height cannot hide
+collected rows. The optional Auto setting checks the current terminal session.
+SSH evidence takes priority over display and emulator signals. Linux display
+signals also require a pseudoterminal. Text consoles and unknown sessions use
+Fast to preserve prompt space. These signals select presentation only and
+cannot guarantee scrollback. Fast remains the factory startup setting.
+
 This revises the v4.3 macOS two-file packaging decision for startup. Shared shell hooks and the Aqua login agent invoke the signed copy in `/Library/PrivilegedHelperTools`. Registration of a user's non-login Bash profile executes with that account's identity. The existing preinstall ownership check still runs before payload placement. Windows Global uses protected installation and profile destinations and retains unrelated Command Processor AutoRun entries. PowerShell enrollment checks the durable policy in each host. A restricted client default calls for account-scoped configuration. A managed machine policy may already allow shared profiles. The installer leaves explicit policy decisions in force. Verify these decisions with actual terminal and OpenSSH sessions and both native installer lifecycles.
 
 ## Decision ledger status (v4.3.12 complete distribution)
@@ -3703,6 +3716,15 @@ Pi sysfs diagnostics are captured. On macOS, the `pmset` fallback requires a
 recognized `-InternalBattery-N` record and never substitutes a generic stray
 percentage. macOS still has no thermal collection.
 
+**5.5.0 revision to Decision 3 (2026-12-13).** Two non-elevated Windows
+traces reached the two-second BitLocker deadline without a reading, while
+the ordinary WMI batch finished in 54–55 ms. Keep querying as an ordinary
+user because some machines provide the data. Allow a one-second wait from
+launch and accept queued results after GPU sampling. Retain two seconds
+when elevated. A slow provider can now leave an ordinary report without
+encryption details. Revisit this if machines with working providers lose
+readings. A missing response remains unknown.
+
 **Decision 3 — independent bounded probes overlap under launch-relative
 deadlines.** Profiling identified the Windows full-mode critical path as a
 BitLocker security-namespace probe that could consume the shared WMI timeout
@@ -3780,3 +3802,9 @@ fixtures verify both failed payload restorations survive a later update.
 The complete v4.4.4 chain and independent public bytes are recorded in TESTING.md. The qualified PR CI took 7.93 minutes, with Intel native testing at 7.87 minutes. Reusing the pinned audit binary reduced an observed audit job to 20 seconds while retaining a fresh scan. The tagged Release took 57.40 minutes, dominated by hosted ARM allocation waits. A separate native diagnostic captured Apple CloudKit HTTPS connection loss with unchanged package bytes and adjacent successful checks; opaque stapler 68 was not treated as proof of an invalid artifact.
 
 The [timing audit](thinking/2026-11-11-ci-release-timing.md) proposes bounded CI-only improvements for duplicate preparation, independent public smokes, diagnostics, and trusted artifact reuse. These are proposals, not a waiver of native acceptance, credential isolation, immutable bytes, or current source-custody rules. No product version bump is required merely to update these records.
+
+## 2026-12-07 — Per-adapter diagnostics and Windows ARM64 distribution
+
+Use Rust for the CLI, native OS interfaces and driver data. An explicit GPU snapshot can sample Windows performance counters over an interval. Shell startup may show an immediately available reading within its existing budget. Join readings on adapter identity and retain zero as a measured value. Utilization describes each adapter independently. Hardware support determines which fields can be populated. Keep the public report schema additive and accept empty hardware inventories on hosted machines.
+
+Ship native Windows ARM64 archives, both MSI editions and both setup EXEs. The ARM64 setup launcher embeds its edition’s MSI and delegates installation to Windows Installer. One package owner handles repair, upgrade and removal. The managed installer selects a verified archive for the native architecture. Keep the stable x64 asset names and installation-source semantics. Validate the ARM64 PE payloads and native upgrade paths before the macOS job publishes the complete release. A hosted Windows ARM64 run qualifies package execution and ownership. It cannot qualify a physical Snapdragon sensor.

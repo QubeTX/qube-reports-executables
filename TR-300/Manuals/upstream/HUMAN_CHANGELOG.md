@@ -11,7 +11,83 @@ file is the user-facing summary.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [5.5.0] - 2026-12-13
+
+### Added
+
+- Mac reports can show how busy each graphics processor is when the driver identifies it clearly.
+
+### Changed
+
+- Fast reports on Windows skip a processor activity check they never display. Reports also count threads across large systems and can recover the processor name on more PCs.
+- Full reports on Windows spend less time waiting for drive encryption details. A slow response can leave that field blank.
+- Linux reports look up the terminal through its parent programs and skip repeat checks for motherboard and firmware details.
+- Macs check all types of processor cores together and read graphics activity while gathering other hardware details.
+- The update replaces a background component that its publisher withdrew.
+
+## [5.4.2] - 2026-12-07
+
+### Fixed
+
+- Windows installations managed by PowerShell now keep track of their install folder when updating. On a Windows on Arm PC, this lets the updater replace an emulated copy with the native commands.
+- Update the JSON reader to handle malformed input more safely.
+
+## [5.4.1] - 2026-12-07
+
+### Fixed
+
+- Windows installers include everything the two TR-300 commands need to start on a clean PC. This also applies to Windows on Arm.
+- If you choose a custom folder for a Corporate installation on Windows on Arm, TR-300 can find that installation again when you run `tr300 update`.
+
+## [5.4.0] - 2026-12-07
+
+### Added
+
+- Run `tr300 gpu` to see which graphics cards are busy, how much memory they use, and what their drivers can tell you about temperature and power. The regular report and startup summary show a shorter reading when available.
+- Windows on Arm PCs can use a native download, including an installer for a single account without administrator rights.
+
+## [5.3.0] - 2026-12-01
+
+### Added
+
+- Change your default report or startup report with the left and right arrow keys. You can still press Enter to see all choices first.
+
+## [5.2.0] - 2026-12-01
+
+### Changed
+
+- Use the arrow keys in terminal settings to see your current choices and change what runs when you open a terminal. Press Esc to return to your shell.
+
+## [5.1.0] - 2026-11-30
+
+### Added
+
+- Choose Auto in terminal settings to get a full startup report in recognized
+  local desktop terminals and a screen-sized report over SSH or on text consoles.
+
+### Changed
+
+- Full startup shows the whole report so you can scroll through every row.
+
+## [5.0.0] - 2026-11-28
+
+### Added
+
+- Run `tr300 --config` or `report config` to choose your default report and
+  manage what opens with your terminal. The same menu offers uninstall
+  options and asks you to confirm before completely removing TR-300.
+- Use `tr300 help` or `report help` to see the command reference and examples.
+
+### Changed
+
+- `-f`, `--fast`, and `fast` show a quick report sized to your terminal.
+  Full is the initial default for `tr300` and `report`.
+- The `--full` option was removed. For a one-time full table after changing
+  your default to Fast, choose **Show a full report** in settings.
+
+### Fixed
+
+- Updated a URL handling dependency to fix a security issue.
 
 ## [4.5.1] - 2026-11-21
 

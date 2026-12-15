@@ -2,7 +2,151 @@
 
 All notable changes to SD-300 will be documented in this file.
 
+## 4.2.2
+
+- Lead the User Mode terminal with a short status and next step. Overview uses the shared findings even while filtering, distinguishes incomplete checks from resource pressure, and prioritizes critical drive warnings. Keep capture metadata in the inspector and Technician header.
+- Size process columns from visible CPU, memory and PID values. Reserve a gap between columns, preserve both ends of overflow names and keep full names available for live filtering and inspection.
+- Mark focused inspectors with a labeled, high-contrast border and scroll and return shortcuts. Keep preview, filter editing and keyboard focus distinct in compact, wide, ASCII and color-free layouts.
+- Add terminal rendering regressions for missing readings, filtered findings, wide characters, large PIDs and the transition to a persistent inspector.
+
+## 4.2.1
+
+- Record [Windows qualification](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49165815390) and all 18 passing resource tests on 11d8e3f. A repeated [wide Intel timing failure](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49165811543) moved between pages. Use [ADR 0032](docs/adr/0032-hosted-mac-window-samples.md) to evaluate 170 actions per hosted Mac window. Keep the previous and physical verdicts, per-mode checks, every functional requirement and the original CPU and memory goals.
+- Verify 11d8e3f on the M6. Both launch paths declined five incomplete bundle layouts. All 300 AppKit samples and six local resource checks passed. Retain the launch-inclusive 2.299% Overview CPU result above its 2% goal alongside the 1.699% running result.
+- Check for a nonempty executable and adjacent engine before launching a Mac bundle or starting its update self-test. A missing engine previously caused a macOS loader abort during same-version repair. Keep the live self-test for complete bundles.
+- Record the M6 results and the [first PR attempt](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49162266552/attempts/1) for ab7058f. All controls passed. One hosted Disk visit took 423.220 ms and exceeded the 250 ms limit. Preserve the separate timing, CPU and memory results in the task records.
+- Reconcile the [Windows handoff](docs/agents/handoff/2026-12-13-001-sd300-mac-timing.md) with the M6 and apply [ADR 0031](docs/adr/0031-hosted-mac-responsiveness.md) to paired Mac checks on shared GitHub runners. Recompute per-page, 80th percentile, 95th percentile and worst-case bounds from all samples. Preserve the physical Mac verdict and every functional check.
+- Record the [direct checks](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49121649265) and [proposed merge](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49121564087) on the same source tree. All 18 full resource checks passed on the branch. Each run passed 1,512 terminal actions. The M6 and all hosted Mac windows passed the controls. Preserve the original timing failures and the results from one repeat of each failed window. Two Mac windows on each run still exceeded ADR 0029. These results predate the hosted checks in ADR 0031.
+- Reuse up to 2,048 immutable styled terminal characters in the test observer. Delegate wrapping, insert mode and complex characters to the original decoder. Check the complete screen after each update. Replaying the same output on Intel took 47–50% less decoder CPU with identical results. Keep all elapsed times, including decoding.
+- Share up to 24 system image templates across AppKit metric buttons. Keep size, tint and appearance local to each view. On the M6, 504 paired page changes saved a median 0.32 ms of main-thread work. Hosted Intel stalls remain under investigation.
+- Time terminal Help by checking its title and four corners as output arrives. Require fresh output on both open and close. Save all 60 timings, decoder CPU and resize percentiles. Retire the old Windows endurance task and use the short checks from ADR 0028.
+- Clear the AppKit inventory highlight when a section change commits, so selecting the same process on a new visit updates the model. Preserve selection and filtering during canceled switches. Require an empty selection on exit and check the same process identity after each click and shortcut at both compact sizes.
+- Verify a new bordered page heading at the requested terminal width for every numeric and mouse transition. Prevent stale CPU rows from passing on resize and count the initial Overview shortcut only on a real return visit. Preserve UTF-8 across partial PTY reads. Report all 30 resize transitions and section p95, maximum, decoded character counts and decoder CPU separately from the existing Help timings. Run five observer regressions across the native CI matrix.
+- Require the full Mac content area and on-screen frame in every interaction group. Use a temporary display mode only on undersized GitHub-hosted desktops. Validate both 650 × 420 content and the actual minimum frame, preserve both reports and reject clipped or incomplete results.
+- Require a Mac dashboard at least 650 × 420 points at the start and end of each visible resource measurement. Save the observed dimensions on failure and reject incomplete reports during assessment. Retain the older comparison app’s visibility check. Verify the window and CPU checks together, including a missing dashboard and corrupt launch time in the same report.
+- Recognize mounted macOS kernel disk images only when the IOKit storage device and its parent identify the HDI stack. Keep native SSD health reads for the physical drive and retain the diskutil fallback for unknown devices. Check both disk image paths, reference ownership and ambiguous devices in Mac automation builds. On the M6 with five kernel images mounted, ten paired health scans dropped from a median 26.7 ms to 5.8 ms with the same physical drive.
+- [ADR 0030](docs/adr/0030-mac-terminal-cpu.md) applies the Mac app’s 15-second startup and 45-second CPU interval to the terminal. Retain launch, running and full-session CPU, peak memory from launch and all original verdicts. Check the required terminal collectors at the start and end of the running interval and recompute Mac averages before accepting either interface. Keep CPU and memory limits unchanged.
+- Reuse the Mac sidebar drive image for mounted volumes, draw upload and download arrows with two AppKit template images, and skip invisible disclosure work on Processes and Drivers. The first Disk and Network visits on wide Apple Silicon spent [96.9 and 165.9 ms](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49091790213) looking up symbols. [Both lookups fell below 1 ms](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49092407459). Check separate native transfer controls with a measured zero and a nonzero rate.
+- Record initial Mac readings and check the live Overview during a 15-second launch period. Time every first page visit after launch. Record the time spent on the main thread alongside elapsed time for every Mac input and live refresh. Recompute the longest elapsed refresh from the individual samples and reject missing or inconsistent reports.
+- Track the latest sidebar or keyboard request independently of the displayed Mac page. A quick return preserves the current filter and selection. Exercise both routes at 650 × 420.
+- Measure AppKit page presentation from input through the responding commit. Verify populated Processes cells, 45 complete clicks and 20 keyboard samples per mode and size. Keep the first 27 clicks and add 18 after live monitoring. Verify that the sidebar receives each press and release in order. [ADR 0029](docs/adr/0029-mac-page-response.md) requires 52 ms input p95 and a 102 ms maximum per page change. Keep live update drawing p95 at 18.7 ms and preserve the original verdicts.
+- Linux GUI and terminal process collection now skip per-thread task enumeration. Retain every process and its aggregate CPU and memory counters. A native test checks that both views retain the process and omit the worker thread.
+- Group Windows GPU samples with numeric adapter identities and borrowed physical device and engine identifiers. Preserve duplicate suppression, partial readings, fractional utilization and per-adapter busiest-engine selection.
+- Wake the GUI engine on a completed sample or command. Keep the 50 ms poll for pending actions and coalesce notifications under a condition variable. Preserve live sample intervals and module metadata, and skip per-core projection while hidden.
+- Format the Windows and Linux Overview once at the end of a visible update. Handle startup and GTK restore separately so newly visible cards show the latest data.
+- Keep the native Mac reading table on a uniform background. In [four window checks](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49079851940), both Apple Silicon sizes spent under 4 ms in the first Drivers commit, down from over 250 ms. The original page drawing test still missed its limit.
+- Verified all four [Windows installer routes](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49076124080) and the managed Windows installation of the candidate. [Resource checks](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49076126845) passed on all six targets. Repeated whole-app CPU measurements on the Windows laptop varied. Linux testing on WSL2 with 256 extra threads showed no duplicate thread rows and lower terminal CPU.
+
+## 4.2.0
+
+- [Published 4.2.0](https://github.com/QubeTX/qube-system-diagnostics/releases/tag/v4.2.0) from e271148 after [exact-source CI](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/48945807366) and [release qualification](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/48950622675). Verified all 59 asset digests and the provenance, SPDX and source attestations for 26 subjects. The M6 managed update from 4.1.0 installed the published ARM64 CLI, universal app and engine. The terminal averaged 1.606% of a core. Overview used 2.452–2.759%, above the 2% goal and within the 3% release limit. Mac navigation remains covered by ADR 0027 for this release only.
+
+- Pin the Apple Silicon cargo-dist archive to the native macOS 15 runner. Validate the generated host and runner in the release plan before merging. The default macOS 14 runner was rejected before checkout.
+
+- Prepare both Overview projections in the optional Windows/Linux renderer benchmark using timestamps one second apart. Report the damaged region counts on failure and keep the original two-region minimum and pixel equality checks.
+
+- Expand Mac Overview to show startup volume free space, active processes and threads, download and upload rates, chip temperatures, fan speed and thermal pressure when available. Reuse the existing snapshots and CPU and memory histories. Verify card navigation and distinguish idle traffic and stopped fans from unavailable readings.
+
+- Let AppKit composite each readings row in one layer. Keep the native cells and verify both columns' visibility, tooltips and accessibility values against the live Processes page after refreshes in both modes and window sizes.
+- Remap local Rust dependency and checkout paths when building Mac CLI release archives. Check the executable inside each Apple Silicon and Intel archive before upload.
+
+- Time live Mac Processes updates from the collector tick through AppKit layout, display and Core Animation submission. The interaction test now waits for an actual changed page instead of polling the main queue every millisecond. Keep the six-second timeout, raw elapsed time and main-loop work.
+
+- Measure the Mac app for 45 seconds after 15 seconds of startup, matching Windows. Record CPU for the first 45 seconds from launch separately. Include memory from launch and CPU for active and completed helper processes. Retain cold-start results and their original verdicts.
+
+- Replace the long release measurements with 45-second checks. Retain the original performance goals alongside release limits of 3% foreground and 2% hidden CPU, 152 MiB RSS, 302 MiB private memory, 18.7 ms frame p95, 52 ms input p95 and 102 ms maximum refresh. Measure twenty live updates per mode on separate compact and wide Mac runners. The standalone two-window check retains ten per mode and size. Match the app, engine and CLI digests before accepting both reports. A retry reuses the same build.
+- Link a read-only shell fixture for the Unix collector cancellation test. Concurrent Linux test processes could inherit a newly written script and block its launch with ETXTBSY.
+
+- Record the 4.2.0 Mac release decision in ADR 0027. Report the original Mac page-drawing and hosted Intel terminal CPU misses separately from release acceptance. Enforce the native keyboard response and ordinary refresh limits.
+
+- Convert native alignment rectangles into full AppKit control frames in Mac dashboard strips. Check both header controls at the compact window size on every section.
+
+- Wake the terminal on completed collector samples. Coalesce deliveries within the existing 50 ms window, refresh reading ages each second and continue polling pending exports and explicit actions. Keyboard input wakes independently.
+
+- Lay out the Mac Thermals chart title and its available CPU and GPU series names in one full-width AppKit label. Check the rendered label's available width during native interaction qualification.
+
+- On Mac18,1, read valid HID temperature events by IOKit service identity. Distinct battery and PMU channels can share a product label. Preserve the provider identity in both frontends and retain the existing fallback when HID cannot return readings.
+
+- On Unix, notify an active collector to cancel and reap its helper process group before forcing the collector to exit. Cover cancellation with a real collector running a controlled ping command. Install the Linux shell-discovery test dependency from Ubuntu when it is missing.
+
+- Give the terminal input stream its own wake notification. Collector ticks no longer contend for the keyboard reader mutex. Unix terminal qualification now records the role and state of any surviving owned process when shutdown fails.
+
+- Report the PowerShell executable and output capture method when the Windows command-runner qualification fixture fails.
+
+- On older GTK X11 desktops using the default Cairo renderer, select indirect GLX to avoid loading a client-side OpenGL driver merely to open the display. Honor explicit renderer and graphics-driver settings.
+
+- On x86-64, quantize software-rendered color channels and light-table indexes using a widened half-step and integer conversion. Boundary tests cover every byte and lookup index.
+
+- On macOS, read the NVMe SMART health log from whole physical drives using the read-only IOKit interface. The collector reports the composite temperature and its source in the terminal, native app and diagnostic export. Unknown storage stacks, unsupported devices and denied reads use the existing diskutil inventory and health provider.
+
+- Initialize the glyph path builder by resetting its cursor and length. The previous optimized x86-64 binary cleared 39,456 bytes for an uncached outline. The renderer reads only the elements appended for the current glyph.
+
+- Paint registered-font text from its per-character measurements on Windows and Linux. Preserve the exact rounded positions of wrapped and clipped text, and keep contextual font providers on their own measurement path. Mac interaction reports now distinguish main-thread CPU from elapsed time inside Core Animation commits.
+
+- Retain native AppKit rows as an inventory grows or shrinks. Keep accessible text and identity-based selection current, including when filtering, sorting or scrolling. Record the preceding section and the timing around page delivery in Mac navigation reports.
+- Reject terminal resource qualification when any of the four persistent collector processes was absent from the measurement.
+- On macOS, retry a successfully empty system socket table after 15 seconds when libproc sees live endpoints. Resample libproc every collection and retry the system query immediately on explicit retry or if the fallback becomes empty.
+- Draw metric text with native AppKit cells inside each accessible button. Preserve focus, activation and native level indicators across section changes.
+- Pair the default Linux Cairo presentation with the GTK version’s software-display options. Honor explicit renderer and GDK options. On little-endian ARM64, convert sixteen RGBA pixels at a time for Cairo and preserve exact premultiplied alpha.
+
+- Use AppKit intrinsic sizes for the Mac page header, chart legend, inventory filters and paging. Keep search flexible on resize and update only the metric fields that changed.
+- Read only storage statistics and whole-media identity from the Mac I/O Registry. Parse Internet rows from netstat without allocating columns for other socket families.
+
+- Add native Mac summaries for storage, graphics and networking. Keep volume, adapter, interface and connection rows behind named disclosures. Opening a disclosure populates the current inventory. Show network rates only when their own observation is available.
+
+- On macOS, query capacity for local, browsable volumes after discovery. Transfer each completed process inventory to its consumer. Reuse unchanged AppKit chart titles, legends, accessibility values and plots, and report navigation costs by control group.
+- Blend the solid interior of translucent rounded rectangles in spans on Windows and Linux, retaining the scalar edge coverage and pixel values.
+
+- Reuse attached native Mac summary controls across section changes and align card edges to whole points. Find immediately populates the current section’s detail table. Check foreground input in an isolated app bundle and report a missing active window with an explicit error.
+
+- Read the three Mac hardware identity properties from the platform root without serializing its descendants. Keep all memory and module readings accessible in Memory details and use the reported module locator.
+- On Linux, convert only the updated area of a retained GTK surface. Convert the full frame on resize or invalid bounds and preserve Cairo premultiplication for every alpha value.
+
+- Enumerate Mac audio device names through CoreAudio and single Bluetooth controllers through IOKit. Fall back to structured System Profiler output when a native query cannot provide a complete inventory. Preserve unknown device health for presence-only observations.
+- Show one total utilization card on the Mac CPU page. Validate each thermal source independently before presenting its values so a failed or stale provider does not replace a current reading.
+
+- Load CoreGraphics, Metal and Foundation when their Mac probe first needs them. A physical M6 snapshot still reports displays, GPU, thermal pressure, fan speed and 86 valid temperature channels.
+- Skip fully transparent solid rectangles and rounded rectangles on canonical RGBA destinations in the Windows/Linux software renderer. Preserve hidden RGB handling on zero-alpha destinations.
+
+- Show total CPU utilization and detected processor groups in the Mac CPU summary. Prepare the shared inventory controls when the window opens and keep logical-processor frequencies and readings searchable. Disable the unused system user-directory dependency in both Rust builds. Detect abandoned Unix qualification sockets while preserving active sessions.
+
+- Optimize software compositing over opaque destinations on Windows and Linux. Compare RGB and alpha output against straight-alpha reference arithmetic across 393,216 channel, alpha and opacity combinations.
+
+- Include every measured fan and SMART drive temperature in the Mac thermal summary. Test fan readings with missing firmware maxima and valid zero speeds. Build section-specific filters on demand and honor the system and app Reduce Motion preferences during navigation.
+- Record section-level AppKit timing and owned window bounds in qualification reports. Run extended resource measurements after a successful production build even if interaction timing fails, retaining both verdicts.
+
+- Lay out Mac dashboard panels at their measured heights and draw reusable native table cells with accessible values. Verify thermal card bounds and opening the CPU sensor group from the collapsed state.
+
+- Avoid redundant blending of transparent pixels in the Windows and Linux renderer. Verify exact output for every destination channel and alpha byte, including transparent destinations with nonzero color data.
+- Include the 30-minute hidden measurement and Windows two-hour Processes soak in the full native resource dispatch.
+
+- Build the Mac reading table on demand, reuse sidebar cells, allocate fan level indicators when a ratio is available, and coalesce section preference writes off the navigation path.
+- Exercise compact navigation, temperature units, search, inspection and both redacted exports through AppKit controls. Check Darwin physical footprint in extended qualification and keep successful RSS reads for short-lived helpers. Update both Rust lockfiles to pin-project-lite 0.2.19.
+
+- Build the live HID provider and parity check on macOS while testing its portable parsing fixtures on all targets.
+
+- Plot live CPU and GPU temperatures against capture time on macOS, retain gaps, and support Fahrenheit and Celsius. Update visible process cells in place and reuse metric controls during keyboard and pointer navigation.
+- Start hidden Mac monitoring with its saved collection profile and create the dashboard on first open. Query the four displayed HID properties through IOKit, with the registry tool as a fallback. Start canonical collector workers without building the public CLI parser.
+- Reuse gradient stop conversions and fill contiguous opaque spans in the Windows and Linux software renderer. Test exact gradient output against the scalar sampler.
+- Report the window size, audience, measurement and limit on interaction failures. Require all twelve cohorts, retain elapsed Mac refresh latency, and measure summed Darwin physical footprint alongside RSS.
+
+- Use Darwin libproc to read current-user TCP and UDP sockets when the kernel-wide netstat table is empty. Retain lsof as a fallback. Confirm owned IPv4 and IPv6 endpoints and PID attribution.
+
+- Build a native AppKit Mac monitor for Intel and Apple Silicon. Use compact keyboard and pointer navigation, live overview and thermal summaries, fan percentage and expandable sensor groups over the existing Rust engine. Keep the Native SDK interfaces on Windows and Linux.
+
+- Reject out-of-range Mac component temperatures before aggregation, presentation and export. This covers firmware sentinel readings observed below −9200 °C on PMU channels.
+
+- Update both Rust lockfiles to serde_json 1.0.157 following the candidate dependency audit.
+
+- Read thermal pressure and 48 validated CPU/GPU zone temperatures on Mac18,1. Report actual fan speed as a percentage of its own firmware maximum when available, with RPM retained in the inspection and snapshot.
+
+- Fall back to current-user socket inventory when macOS suppresses the Internet socket table from netstat.
+
+- Read macOS performance-level names and core counts, AppleSMC actual fan speed, and per-Metal-device utilization. Keep model-specific PMU die temperatures individually labeled.
+
 ## [4.1.0] - 2026-09-29
+
+- Publish 4.1.0 from 1d66a46 after exact-source CI, all native installer producers and public-byte lifecycle checks pass. Verify the live crate, 59 assets, checksums/attestations and stable routes; update the local managed CLI/GUI with settings preserved and verify the installed overview. Original performance/display limitations remain under ADR 0025.
 
 - Verify the atomic macOS prior-fixture correction on Apple Silicon and Intel against the same signed package; retain the original exit-137 failures and restart the unpublished release from the corrected harness source.
 

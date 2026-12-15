@@ -12,7 +12,30 @@ ADR 0021 separately authorizes nonblocking performance evidence for the EULA-onl
 
 ADR 0025 separately permits the overview release 4.1.0 with documented performance overruns and deferred full resource/physical 200% display evidence. Original goals and failed verdicts remain unchanged. This exception expires after exactly 4.1.0; Codex owns the remaining work in #r16/#r17/#ext.
 
-## Performance acceptance
+For 4.2.0, [ADR 0027](adr/0027-macos-420-release-decision.md) records the specific Mac navigation and Intel terminal CPU results accepted for release. Codex tracks the original goals in #r16 and #r17.
+
+## Release limits from 4.2.0
+
+Use 45 seconds per terminal, visible app and hidden app measurement.
+From 4.2.1, Windows and Mac app and terminal checks allow 15 seconds
+for startup. Mac reports also show CPU and peak memory from launch.
+Linux measures from launch. Release limits are 3% of one
+logical core in the foreground, 2% hidden, 152 MiB peak RSS and 302 MiB
+private memory or physical footprint. Drawing p95 is limited to 18.7 ms,
+input p95 to 52 ms and the longest ordinary refresh to 102 ms. From
+4.2.1, local Mac page changes use input p95 and a 102 ms maximum per response.
+The Mac drawing limit applies to live updates. Keep original goals and
+results in reports. Require fully visible Mac content at both measured
+sizes and verify rapid returns with both a 650 × 420 content area and
+the smaller content area inside the minimum 650 × 420 frame.
+See ADRs 0027 through 0030.
+[ADR 0032](adr/0032-hosted-mac-window-samples.md) covers
+GitHub-hosted Macs only. In each window, require 80% of clicks and
+shortcuts within 52 ms, 80% of live draws within 18.7 ms and 95% of
+all 170 responses within 102 ms. Check each page and mode, allow at most
+one action over 250 ms and reject any over 500 ms. Report ADR 0031 too.
+
+## Original performance goals
 
 | Measurement | Original target, restored after 4.0.1 | Temporary 4.0.0 / 4.0.1 ceiling |
 |---|---:|---:|
@@ -36,8 +59,7 @@ verdicts; a waived overrun remains an overrun against the long-term target.
 Measure release builds with exact GUI/engine/CLI identities and native runtimes.
 Use aligned before/after workloads and the same methodology. Include terminated
 owned helpers in CPU accounting. Measure resources with no visual observer,
-debugger, competing build or UI automation attached. Retain foreground, hidden
-and two-hour soak evidence, clean shutdown, memory trends, handle/descriptor and
+debugger, competing build or UI automation attached. Retain foreground and hidden results, clean shutdown, memory trends, handle/descriptor and
 child counts. Instrumented frame/input tests run separately. Record startup,
 collector duration, missed samples and input/render latency; do not invent
 additional numeric limits for measures that had none in the accepted plan.

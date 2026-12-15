@@ -25,15 +25,16 @@ def landing(manifest):
                 f' <small>{asset["bytes"] / 1048576:.1f} MiB</small></li>')
     sections = []
     for product in manifest['products']:
-        options = []
+        platforms = defaultdict(list)
         for folder, links in sorted(folders.items()):
             if folder.parts[0] != product['id']:
                 continue
-            label = ' / '.join(folder.parts[1:])
-            options.append(f'<details><summary>{escape(label)}</summary>'
+            label = ' / '.join(folder.parts[2:])
+            platforms[folder.parts[1]].append(f'<details><summary>{escape(label)}</summary>'
                            f'<p><a href="{escape(folder.as_posix())}/README.md">Terminal install command</a></p>'
                            f'<ul>{"".join(links)}</ul></details>')
-        sections.append(f'<section><h2>{product["id"]} {product["tag"]}</h2>{"".join(options)}</section>')
+        options = ''.join(f'<h3>{escape(system)}</h3>{"".join(items)}' for system, items in platforms.items())
+        sections.append(f'<section id="{product["id"]}"><h2>{product["id"]} {product["tag"]}</h2>{options}</section>')
     manuals = ''.join(f'<li><a href="{p["id"]}/Manuals/upstream/README.md">{p["id"]} {p["tag"]} manual</a>'
                       f' · <a href="{p["id"]}/Manuals/RELEASE-NOTES.md">Release notes</a></li>'
                       for p in manifest['products'])
@@ -47,13 +48,24 @@ def landing(manifest):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QubeTX offline bundle {manifest['bundle_version']}</title>
-<style>body{{max-width:1040px;margin:auto;padding:32px 24px;background:#faf9f6;color:#222;font:17px/1.65 system-ui,sans-serif}}h1,h2,h3{{line-height:1.2}}h1{{font-size:clamp(32px,6vw,54px);margin-bottom:12px}}h2{{margin-top:0}}small{{font-size:.8em;color:#555}}a{{color:#653166;text-underline-offset:3px;overflow-wrap:anywhere}}code,pre{{font:14px/1.6 ui-monospace,monospace}}pre{{padding:16px;background:#eee;overflow:auto}}header{{padding-bottom:24px;border-bottom:2px solid #222}}section{{border-bottom:1px solid #ccc;padding:28px 0}}details{{padding:10px 0}}summary{{cursor:pointer;font-weight:600}}li{{margin:8px 0}}.note{{padding:18px 22px;background:#f0e9f0;border-left:4px solid #653166}}footer{{padding-top:24px}}</style></head>
+<style>body{{max-width:1040px;margin:auto;padding:32px 24px;background:#faf9f6;color:#222;font:17px/1.65 system-ui,sans-serif}}h1,h2,h3{{line-height:1.2}}h1{{font-size:clamp(32px,6vw,54px);margin-bottom:12px}}h2{{margin-top:0}}small{{font-size:.8em;color:#555}}a{{color:#653166;text-underline-offset:3px;overflow-wrap:anywhere}}code,pre{{font:14px/1.6 ui-monospace,monospace}}pre{{padding:16px;background:#eee;overflow:auto}}header{{padding-bottom:24px;border-bottom:2px solid #222}}section{{border-bottom:1px solid #ccc;padding:28px 0}}details{{padding:10px 0}}summary{{cursor:pointer;font-weight:600}}li{{margin:8px 0}}.note{{padding:18px 22px;background:#f0e9f0;border-left:4px solid #653166}}footer{{padding-top:24px}}
+nav{{display:flex;gap:16px;flex-wrap:wrap}}nav a{{display:grid;align-items:center;min-height:44px;font-weight:600}}
+@media(max-width:640px){{
+ body{{padding:24px 18px;font-size:16px;line-height:1.5}}header img{{width:48px;height:48px}}
+ section{{padding:24px 0}}h3{{color:#653166;margin:24px 0 8px}}
+ details{{border-top:1px solid #ddd;padding:0}}summary{{padding:12px 0}}
+ details a{{display:inline-block;min-height:44px}}details p,details ul{{margin:0;padding:0;list-style:none}}
+}}
+</style></head>
 <body><header><img src="assets/offline-toolkit.svg" width="64" height="64" alt=""><p>QUBETX · Snapshot {manifest['snapshot_date']} · Bundle {manifest['bundle_version']}</p>
-<h1>Your offline toolkit</h1><p>TR-300, ND-300 with SpeedQX, and SD-300 with its desktop app. Open this page from the extracted folder; it needs no internet, JavaScript, or external fonts.</p></header>
-<section><h2>Choose your installer</h2>
-<p>Choose your tool, then the destination computer’s operating system and processor. On Windows, choose Standard (Global) for all users or Corporate for your account, then MSI or EXE. For upgrades, use the same edition and format as your existing installation.</p>
-<p>On Mac, the universal PKG supports both Intel and Apple Silicon. The TR-300 and ND-300 compatibility DMGs contain the same PKGs. On Linux, match the processor and C library. Portable CLI and Desktop downloads have separate folders.</p>
-<p>Extract the entire ZIP. Open PowerShell on Windows or a terminal on macOS or Linux in the folder containing your chosen file. Paste the single line from its README and press Enter. SD-300 native installers include its desktop app.</p>
+<h1>Your offline toolkit</h1><p>Extract the entire ZIP before installing. This page works offline.</p>
+<nav aria-label="Choose a tool"><a href="#TR-300">TR-300</a><a href="#ND-300">ND-300</a><a href="#SD-300">SD-300</a></nav></header>
+<section><h2>Choose an installer</h2>
+<p>Match your system and processor. For upgrades, keep the same edition and format.</p>
+<ul><li><strong>Windows</strong> — x64 for all tools, ARM64 for TR-300. Choose Standard (Global) for all users or Corporate for your account, then MSI or EXE.</li>
+<li><strong>Mac</strong> — use the universal PKG on Intel or Apple Silicon.</li>
+<li><strong>Linux</strong> — match your processor and C library.</li></ul>
+<p>Open PowerShell or a terminal in the folder with your file. Paste the line from its README and press Enter. SD-300 native installers include the desktop app.</p>
 {runtime}<p><a href="USER-INSTALL-GUIDE.md">Installation and upgrade guide</a> · <a href="SHA256SUMS.txt">Checksums</a></p></section>
 {''.join(sections)}
 <section><h2>Product manuals</h2><ul>{manuals}</ul>

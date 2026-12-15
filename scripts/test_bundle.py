@@ -113,6 +113,22 @@ class PlatformLayoutTests(unittest.TestCase):
                         self.assertIn(command, guides[folder + '/README.md'])
                         self.assertIn(names[0], guides[folder + '/README.md'])
 
+    def test_tr300_windows_on_arm(self):
+        root = Path(__file__).resolve().parents[1]
+        manifest = json.loads((root / 'bundle-manifest.json').read_bytes())
+        guides = command_guides(manifest)
+        prefix = 'TR-300/Windows/ARM64/'
+        expected = {f'{edition}/{fmt}' for edition in ('Standard', 'Corporate') for fmt in ('MSI', 'EXE')}
+        expected.add('Portable/CLI/ZIP')
+        actual = {path.removeprefix(prefix).removesuffix('/README.md') for path in guides if path.startswith(prefix)}
+        self.assertEqual(actual, expected)
+        for folder in expected:
+            guide = guides[f'{prefix}{folder}/README.md']
+            self.assertIn('tr300-aarch64-pc-windows-msvc', guide)
+            self.assertNotIn('x86_64', guide)
+        with self.assertRaisesRegex(ValueError, 'No offline layout'):
+            platform_path('nd300-aarch64-pc-windows-msvc.zip')
+
     def test_linux_desktop_architecture_and_libc(self):
         for target, expected in [('gnu-arm64', 'ARM64/glibc'), ('gnu-x86_64', 'x64/glibc'),
                                  ('musl-x86_64', 'x64/musl')]:

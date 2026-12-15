@@ -145,9 +145,13 @@ def build(spec, output):
             digest = assets[canonical].get('digest')
             if canonical not in product['assets'] or not digest or assets[alias].get('digest') != digest:
                 raise ValueError(f'Compatibility filename differs from its canonical package: {alias}')
-        corporate = [name for name in product['assets'] if '-corporate' in name]
-        if sorted(Path(name).suffix for name in corporate) != ['.exe', '.msi']:
-            raise ValueError(f'Missing Corporate MSI or EXE: {repo}')
+        packages = [platform_path(name) for name in product['assets']]
+        for arch in {path.parts[1] for path in packages if path.parts[0] == 'Windows'}:
+            for edition in ('Standard', 'Corporate'):
+                formats = sorted(path.suffix for path in packages
+                                 if path.parts[:3] == ('Windows', arch, edition))
+                if formats != ['.exe', '.msi']:
+                    raise ValueError(f'Missing {arch} {edition} MSI or EXE: {repo}')
         folder = output / product['id'] / 'Manuals'
         folder.mkdir(parents=True)
         inventory = {key: product[key] for key in ['id', 'repo', 'tag', 'commit', 'commands']}

@@ -9,7 +9,7 @@ Cross-platform network diagnostic tool for Windows, macOS, and Linux. Includes *
 
 - **Two operating modes**: User mode (clean summary) and Technician mode (deep diagnostics)
 - **8 core diagnostics**: adapters, interfaces, gateway, DNS, public IP, latency, speed test, port connectivity
-- **25 deep diagnostics** (technician mode): ARP (+ gateway health), routing, connections, listening ports, DHCP, protocol stats, adapter hardware, proxy (+ PAC/WPAD), VPN, firewall, DNS cache, IPv6 (+ real v6 fetch), MTU (+ path-MTU probe), connection states, real bufferbloat (loaded latency during saturation), reverse DNS, TLS inspection, traffic counters, route path (traceroute analysis), sustained packet loss, NAT/CGNAT analysis, Wi-Fi link quality, DNS resolver benchmark (+ hijack/DNSSEC checks), captive portal detection, clock sync (NTP)
+- **25 deep diagnostics** (technician mode): ARP (+ gateway health), routing, connections, listening ports, DHCP, protocol stats, adapter hardware, proxy (+ PAC/WPAD), VPN, firewall, DNS cache, IPv6 (+ real v6 fetch), MTU (+ path-MTU probe), connection states, bufferbloat (latency during observed upload and download traffic), reverse DNS, TLS inspection, traffic counters, route path (traceroute analysis), sustained packet loss, NAT/CGNAT analysis, Wi-Fi link quality, DNS resolver benchmark (+ hijack/DNSSEC checks), captive portal detection, clock sync (NTP)
 - **Diagnostic-driven `nd300 fix`** — runs the diagnostics, identifies which checks failed, and applies only the recovery actions that target those specific failures. Clean and latency-only networks are advisory/no-op, DNS repair is staged from safest to most invasive, and medium/high-risk steps require confirmation. Re-tests after each step and repeats until everything passes or no further actions remain.
 - **Common SpeedQX engine** — ND300 and standalone `speedqx` default to the same bounded Quick profile, with Cloudflare and consenting M-Lab MSAK primary measurements, separately labeled single-stream NDT7, and optional Deep supplementary measurements.
 - **Channel-preserving self-update** — `nd300 update` / `speedqx update` proves how the running copy was installed and updates through that same channel: Cargo stays Cargo, a managed macOS/Linux archive stays a managed archive, a macOS PKG downloads and opens its exact signed PKG, and each Windows MSI/EXE edition downloads its exact matching installer. Unknown, conflicted, local-build, and package-manager ownership is refused instead of guessed. Downloads are pinned to one exact release and verified before the two-binary transaction; a failure retains the old install and points to an exact matching artifact plus the versionless install page.
@@ -35,7 +35,8 @@ curl --proto '=https' --tlsv1.2 -LsSf https://github.com/QubeTX/qube-network-dia
 
 This versionless entrypoint installs the managed-archive channel and future CLI
 updates preserve it. It installs both commands without requiring Cargo or a
-platform installer.
+platform installer. If a macOS install of 4.1.4 reported a missing
+`liblzma.5.dylib`, rerun the shell installer to replace both binaries.
 
 ### macOS native installer option (universal PKG)
 
@@ -82,6 +83,8 @@ Four first-class Windows installers are attached to every [release](https://gith
 - Each installer writes a small `HKCU\Software\ND300\InstallSource` marker only after setup commits successfully, and removes it on uninstall only when it still names that installer. The marker helps `nd300 update` choose its matching in-place installer, but ND300 also proves ownership against the normalized Add/Remove Programs record; a Cargo-path binary or proven registered owner overrides a contradictory stale marker (see [Self-Update](#self-update)).
 - Each installer has a `.sha256` sidecar; `nd300 update` verifies it before running the downloaded installer (refuse-on-mismatch).
 - The cargo-dist PowerShell installer above remains available and installs into Cargo's bin directory.
+
+For MSI deployments, use a normal installation for a new machine or a major upgrade. Use repair only for the exact MSI product already installed in that user or machine scope. If setup says this version is not installed, run `msiexec /i "package.msi"` with the MSI for the intended edition, omitting `REINSTALL` and `REINSTALLMODE`.
 
 **One install at a time — automatic, scope-safe consolidation.** A fresh MSI/EXE
 proves and uninstalls a conflicting registered ND300 format in the same per-user
@@ -216,6 +219,26 @@ speedqx --json
 ```
 
 
+Bare `nd300` and `nd300 --fast` both show Internet ping in milliseconds and the number of public hosts that replied. Each replying host contributes one average RTT. The speed test has its own HTTP latency measurement.
+
+### Live technician workspace
+
+Run `nd300 -t` in a terminal to browse findings as checks finish. Use `nd300 -t --fast` to skip throughput and loaded-latency traffic. Up/Down or j/k selects a section, Enter opens its readings, Esc goes back, / searches, and ? lists the keys. After collection, p or P closes the workspace and prints the report to terminal scrollback and q closes it with the diagnostic exit code. Quitting a scan in progress interrupts it.
+
+The overview puts exceptions first, followed by connection, performance and reachability readings. Open a section for named adapters, addresses, services or probe destinations. Narrow windows show one pane at a time. Wider windows keep navigation beside the readings and use extra space for related measurement groups. Press **r** or **R** in a section with measurements to toggle raw evidence and **i** for its interpretation guide. Esc returns to the same section.
+
+`nd300 -t --plain` prints the overview and a compact index of technician findings. Piping output uses the same format. Use `nd300 -t --plain --verbose` for an expanded text report or `nd300 -t --json` for all collected fields. Run `nd300 explain` to list the offline reading guides. For example, `nd300 explain ping` covers RTT, jitter, probe coverage and loss without starting a scan.
+
+Open `nd300 config` or `nd300 --config` to set the technician display, characters, color and speed-test preference for your interactive scans. `--tui` with `-t` opens the workspace for one run and `--speed` includes the speed test. Scripts and recovery commands use their command-line settings. M-Lab publication still requires explicit consent.
+
+On Apple Silicon and Intel Macs, technician mode reads the connected Wi-Fi radio using CoreWLAN. The Wi-Fi section can show the noise floor in dBm and signal-to-noise ratio in dB. Network names follow macOS privacy settings. UDP and ICMP counters can appear independently when macOS withholds TCP totals. If the system socket table is unavailable, listener and connection-state readings cover sockets visible to the current user.
+
+For each outbound service, the report shows the first destination that connects. It waits for both destinations before reporting a failure. Technician mode runs the full packet-loss, route and path MTU checks alongside other lightweight checks. Speed and bufferbloat tests run separately.
+
+Windows collects driver details in parallel and looks up the names of programs using sockets. Linux uses one socket table for connections, listeners and TCP counts when available. Its Wi-Fi check uses NetworkManager’s current access point list without starting a scan, so signal readings may reflect the last refresh.
+
+An unavailable ping tool or an incomplete probe is labeled in the readings. A bufferbloat grade needs observed traffic and latency in both load directions. A deadline preserves completed sections and lists unfinished checks. Changes to the observed network path interrupt measurements that span the change.
+
 ## Example Output
 
 ```
@@ -235,11 +258,16 @@ speedqx --json
 ╚══════════════════╧════════╧═════════════════════════════════╝
 ```
 
+For Windows MSI updates, ND-300 reports elapsed time while Windows Installer runs and records action timings in a private local log. After a successful installation, it verifies the versions of both installed commands.
+
 ## Command Line Options
 
 | Flag | Description |
 |------|-------------|
 | `-t, --tech` | Technician mode — show full technical report with deep diagnostics |
+| `--plain` | Print technician results to scrollback |
+| `-t --tui` | Open the live technician view for this run |
+| `--speed` | Include the speed test when interactive settings normally skip it |
 | `-T, --title <TITLE>` | Custom title for the report header |
 | `--json` | Output results as JSON |
 | `--ascii` | Use ASCII characters instead of Unicode box-drawing |
@@ -263,6 +291,7 @@ speedqx --json
 
 | Subcommand | Equivalent flag | Description |
 |------------|-----------------|-------------|
+| `nd300 config` | `nd300 --config` | Edit this account's interactive report preferences |
 | `nd300 dns` | `nd300 -d` / `nd300 --dns` | Change DNS servers and verify connectivity (semi-exit-early: exits on failure, continues to diagnostics on success) |
 | `nd300 fix [-y]` | `nd300 -f` / `nd300 --fix` | Diagnostic-driven triage and recovery loop |
 | `nd300 update` | `nd300 --update` | Self-update to the latest release |
@@ -510,7 +539,7 @@ macOS (user-writable, no `sudo` or `mandb`):
 
 ```sh
 mkdir -p "$HOME/.local/share/man/man1"
-cp man/nd300.1 man/speedqx.1 "$HOME/.local/share/man/man1/"
+cp man/nd300.1 man/nd300-explain.1 man/speedqx.1 "$HOME/.local/share/man/man1/"
 export MANPATH="$HOME/.local/share/man:${MANPATH:-}"
 ```
 
@@ -520,10 +549,11 @@ Linux system-wide:
 
 ```sh
 sudo install -Dm644 man/nd300.1 /usr/local/share/man/man1/nd300.1
+sudo install -Dm644 man/nd300-explain.1 /usr/local/share/man/man1/nd300-explain.1
 sudo install -Dm644 man/speedqx.1 /usr/local/share/man/man1/speedqx.1
 ```
 
-Then use `man nd300` or `man speedqx` to view documentation.
+Use `man nd300` or `man speedqx` for commands. Use `man nd300-explain` for the eight reading guides, also available through `nd300 explain` on every platform.
 
 ## Building from Source
 
@@ -534,6 +564,11 @@ cargo build --release
 ```
 
 Binaries will be at `target/release/nd300` and `target/release/speedqx` (or `.exe` on Windows).
+
+Ordinary documentation changes use lightweight CI checks. Code, dependency,
+installer and release changes retain their full validation. The required CI
+check still runs for every PR; see [documentation-only CI](docs/docs-only-ci.md)
+for the exact file policy and release safeguards.
 
 ## Self-Update
 
@@ -595,6 +630,19 @@ modify unknown, local-build, Homebrew/MacPorts, or other package-manager-owned
 locations and prints manual guidance instead.
 
 ### Windows installer-aware self-update
+
+If the 4.1.0 or 4.1.1 MSI updater opens the Windows Installer usage dialog, close it and open the matching MSI from the release downloads. Select the existing installation folder if you use a custom location. Confirm the upgrade with `nd300 --version` and `speedqx --version`. [Windows downloads](https://reports.qubetx.com/nd300#install)
+
+If the 3.4.0 Corporate updater says the installer succeeded but still reports 3.4.0, run `Get-Command nd300.exe -All | Select-Object -ExpandProperty Source` in PowerShell. The old updater checks the executable that launched it. A second copy on PATH can still report the old version after a successful install. In the standard Corporate installation, check both programs directly:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\nd300\bin\nd300.exe" --version
+& "$env:LOCALAPPDATA\Programs\nd300\bin\speedqx.exe" --version
+```
+
+For a managed location, use the `bin` directory under the Corporate MSI's registered install folder. If that pair is current, point the shortcut or PATH entry at that directory. Starting with 4.1.4, the Corporate MSI verifies and reuses the registered folder even when the old updater omits it.
+
+Windows remembers the MSI filename used during installation. Updates launched by ND-300 4.1.4 and later use the published filename. If a same-version repair after an older update logs error 1316, give a copy of the checksum-verified MSI for that exact edition and version the source filename shown in the log, then run the repair from that copy.
 
 If you installed via one of the four first-class Windows installers (MSI/EXE × Global/Corporate — see [Installation](#windows-installers-msi--exe-global--corporate)), `nd300 update` matches the running executable to its normalized HKCU/HKLM Add/Remove Programs record and downloads the **matching** installer for an in-place upgrade — rather than switching you to a different installer/format. The `HKCU\Software\ND300\InstallSource` marker and known install path are fallbacks, not unconditional authority. A binary in `.cargo\bin`, or a single proven registered owner, overrides a contradictory stale marker.
 
