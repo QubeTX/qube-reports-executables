@@ -2,7 +2,21 @@
 
 All notable changes to SD-300 will be documented in this file.
 
+## 4.3.0
+
+- Add a read-only local and connected-share analyzer to Disk in the TUI, AppKit and Native SDK clients. Isolate metadata walks in an owned CLI process with bounded progress, mount identity checks, skip accounting, cancellation, timeout, filtering and cached navigation. Distinguish allocated and logical bytes throughout.
+- Read AppleSmartBattery cycle counts, macOS memory pressure, Linux memory stalls and Windows page-file counters. Keep utilization distinct from pressure and restrict additional memory capabilities to schema 2. Prefer active en-numbered Mac or device-backed Linux interfaces when aggregating overlapping paths.
+
+### Behind the scenes
+
+- Add matched Rust and Blood experiments outside the application, a Mac AppKit control exercise and a terminal fixture. Keep the measured faster per-interface Mac query. Link the AppKit bridge for native model tests and check legacy capability ordering. Exercise native workers, SMB and SSHFS remounts, and both Mac frontends in Actions.
+- Keep the short-lived SSHFS key in a private runner home directory and log connection failures. Record activation, metric and sidebar input state on AppKit qualification failures.
+- Verify the exact temporary directory by file identity in both Mac analyzer tests. Wait for the completed terminal filter and directory change, and report component-level failure evidence without names.
+- Upgrade the shared board and seven SHAUGHV Tasks skills to 1.11.1. Keep task history searchable and agent presence local. Open the dashboard on request or by local project preference. Handle concurrent starts across projects.
+
 ## 4.2.2
+
+- [Published 4.2.2](https://github.com/QubeTX/qube-system-diagnostics/releases/tag/v4.2.2) from 5cbcf2b after [release CI](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49440186836). Verified 59 public digests, 26 attestations, Mac install and repair, and the published crate at four terminal widths. The initial Linux updater could not resolve the new crate. The [public migration replay](https://github.com/QubeTX/qube-system-diagnostics/actions/runs/49446220800) passed from 2.0.6. All release limits passed. Some hosted Mac and Linux CPU readings and compact Intel Mac timings exceeded the stricter original goals.
 
 - Lead the User Mode terminal with a short status and next step. Overview uses the shared findings even while filtering, distinguishes incomplete checks from resource pressure, and prioritizes critical drive warnings. Keep capture metadata in the inspector and Technician header.
 - Size process columns from visible CPU, memory and PID values. Reserve a gap between columns, preserve both ends of overflow names and keep full names available for live filtering and inspection.

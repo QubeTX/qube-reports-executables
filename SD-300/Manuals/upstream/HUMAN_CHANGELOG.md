@@ -4,6 +4,26 @@ A plain-English companion to [CHANGELOG.md](./CHANGELOG.md). It explains what ch
 
 The newest section describes the monitoring update and the evidence behind it.
 
+## Finding where storage goes
+
+- Explore a local folder or connected network share from Disk. You choose when to start. You can filter the list, cancel or go back without changing any files.
+- See the difference between a file’s length and the space it occupies. If access is lost, the app explains that the count is incomplete.
+- Macs can show battery cycles. Memory readings distinguish how much is in use from signs that apps are waiting for memory. Windows reads the space used for paging directly.
+- On Mac and Linux, the network total can avoid counting the same traffic again through a private connection. Individual connections remain visible.
+
+### Behind the scenes
+
+- We kept the existing foundation after comparing two ways of building the readers and kept the faster way to collect network readings on Mac. New checks cover interrupted scans, disconnected and reconnected shares, desktop controls, terminal navigation and compatibility with older reports.
+- Improved test reports so we can tell when a test share failed to connect or a Mac window lost focus.
+- Made the Mac checks select the intended test folder even when other names match the search.
+
+## Project maintenance
+
+### Behind the scenes
+
+- Agents can share progress while the task board stays closed. You can ask to see it anytime or have it open when work starts on this project.
+- The task board keeps a searchable history of finished work. Comments and results travel with the project. Agent check-ins stay on this computer. You can choose which view opens first or ask an agent to set it for you.
+
 ## A clearer terminal dashboard
 
 - User Mode starts with what SD-300 found and what you can do next. You can still see which checks were unavailable and why.
@@ -11,6 +31,8 @@ The newest section describes the monitoring update and the evidence behind it.
 - The inspector now tells you when it has keyboard focus, how to scroll and how to return to the list. You can see this even with color turned off.
 
 ### Behind the scenes
+
+- We checked the public downloads, tested a Mac repair and confirmed that an older Linux installation can upgrade. Some test machines used more processor time or drew screens more slowly than we originally aimed for. All met the release requirements.
 
 - New checks cover narrow and wide windows, missing readings, names in different languages and warnings that should stay visible while you search.
 
