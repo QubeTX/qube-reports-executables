@@ -1,5 +1,11 @@
 # Human Changelog
 
+## December 29, 2026
+
+**Improved**
+
+- The network tools now recheck both providers when speeds differ widely and time and data allow. The included guide explains when a result is still provisional.
+
 ## December 15, 2026
 
 **Improved**

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "bundle_version": "4.1.0",
-  "snapshot_date": "2026-12-15",
+  "bundle_version": "4.2.0",
+  "snapshot_date": "2026-12-29",
   "guide_format": "single-line",
   "products": [
     {
@@ -199,122 +199,122 @@
     {
       "id": "ND-300",
       "repo": "QubeTX/qube-network-diagnostics",
-      "tag": "v4.2.2",
-      "commit": "1796ed2d25e5a590a76852f70f379f6b9ffff70a",
+      "tag": "v4.3.0",
+      "commit": "11f156c9025909a449e97bc9b5d320f6cb4eec8f",
       "commands": [
         "nd300",
         "speedqx"
       ],
-      "release_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/tag/v4.2.2",
-      "published_at": "2026-12-13T08:02:06Z",
+      "release_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/tag/v4.3.0",
+      "published_at": "2026-12-30T03:01:46Z",
       "assets": [
         {
           "path": "ND-300/Linux/ARM64/glibc/Portable/CLI/TAR.XZ/nd300-aarch64-unknown-linux-gnu.tar.xz",
-          "bytes": 4229916,
-          "sha256": "cc66af4d868530b91c7631a7f925b3e3837319b6d7d713130fd683c6d29e1e7c",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-aarch64-unknown-linux-gnu.tar.xz",
-          "sidecar_sha256": "52856a3f45fd0e78d8d09dcfc1e338debd1423ccf0dd70ca1546bad3e34edea8",
-          "github_digest": "sha256:cc66af4d868530b91c7631a7f925b3e3837319b6d7d713130fd683c6d29e1e7c"
+          "bytes": 4313076,
+          "sha256": "54a426827858a4e4b1dfb6d689c01f8a9e1908f54b4379c3b14f00c721ac7fec",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-aarch64-unknown-linux-gnu.tar.xz",
+          "sidecar_sha256": "663d76e0eb0c6d79dd49837774d439c33722fc0f09437a66c8b0d1a501cd0bc5",
+          "github_digest": "sha256:54a426827858a4e4b1dfb6d689c01f8a9e1908f54b4379c3b14f00c721ac7fec"
         },
         {
           "path": "ND-300/Linux/x64/glibc/Portable/CLI/TAR.XZ/nd300-x86_64-unknown-linux-gnu.tar.xz",
-          "bytes": 4461072,
-          "sha256": "e00cc3cb2fa91217e123198e8ad39c78e45d4ec6fbfa0ed8e2fe5e66b0b9fa44",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-x86_64-unknown-linux-gnu.tar.xz",
-          "sidecar_sha256": "e7020035d66b1fd1fe05968d2642259683512e7fd38cfec50194c0ac29e0d6c3",
-          "github_digest": "sha256:e00cc3cb2fa91217e123198e8ad39c78e45d4ec6fbfa0ed8e2fe5e66b0b9fa44"
+          "bytes": 4547332,
+          "sha256": "b433325cf0dec8a91c0a1e3d62207fb82e9e230d58e9c8754956612ba45e6e3c",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-x86_64-unknown-linux-gnu.tar.xz",
+          "sidecar_sha256": "60e16b398050b91056af4e3eecf751f2edd93a04029696d0b5f3dff22c825b61",
+          "github_digest": "sha256:b433325cf0dec8a91c0a1e3d62207fb82e9e230d58e9c8754956612ba45e6e3c"
         },
         {
           "path": "ND-300/Linux/x64/musl/Portable/CLI/TAR.XZ/nd300-x86_64-unknown-linux-musl.tar.xz",
-          "bytes": 4674044,
-          "sha256": "0bf7c58d5f1f77f80c7e32196f30daf13b06647f414d938469504b6b0e172a36",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-x86_64-unknown-linux-musl.tar.xz",
-          "sidecar_sha256": "1dd49f245c0d2059344dc1a7fc717b0211a5dd3073216b4a6693286a626a17aa",
-          "github_digest": "sha256:0bf7c58d5f1f77f80c7e32196f30daf13b06647f414d938469504b6b0e172a36"
+          "bytes": 4752664,
+          "sha256": "f6a9b2318f5a6a72c6362193bf5c9bc45d4ce0a118e8cd8063eded9039e199e2",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-x86_64-unknown-linux-musl.tar.xz",
+          "sidecar_sha256": "72b1d9fc4f16a96e09e60593fdc884a4b48128ac5932218147ff7755e2e7e97e",
+          "github_digest": "sha256:f6a9b2318f5a6a72c6362193bf5c9bc45d4ce0a118e8cd8063eded9039e199e2"
         },
         {
           "path": "ND-300/Windows/x64/Corporate/EXE/nd300-x86_64-pc-windows-msvc-corporate-setup.exe",
-          "bytes": 6982968,
-          "sha256": "bc94e6ff61d28afaef2a163cae62a5c1a5749a3aa762a5a6b8ac4e15d20d9113",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-x86_64-pc-windows-msvc-corporate-setup.exe",
-          "sidecar_sha256": "44b951940b36a9e934e6cf22df61d8f097adbe2e75f0bd1aed8ef82c4eff62d4",
-          "github_digest": "sha256:bc94e6ff61d28afaef2a163cae62a5c1a5749a3aa762a5a6b8ac4e15d20d9113"
+          "bytes": 7191409,
+          "sha256": "97982f8625ac2807e11bf252bb125b98a920409422ce8a8a04af9e63e5222b32",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-x86_64-pc-windows-msvc-corporate-setup.exe",
+          "sidecar_sha256": "4275639b4eae337cc259e29cd1804383a23b4c17e4916dca278f28ff453cf9ca",
+          "github_digest": "sha256:97982f8625ac2807e11bf252bb125b98a920409422ce8a8a04af9e63e5222b32"
         },
         {
           "path": "ND-300/Windows/x64/Corporate/MSI/nd300-x86_64-pc-windows-msvc-corporate.msi",
-          "bytes": 21811200,
-          "sha256": "a2d80b81832055670ce30733f4e6c66600017a71356fb9ec2bb1d902616382ab",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-x86_64-pc-windows-msvc-corporate.msi",
-          "sidecar_sha256": "96c8889bd4fb75d0c959923da4f96035df6bbbc999c5b8f9e8e02d47eb6f560e",
-          "github_digest": "sha256:a2d80b81832055670ce30733f4e6c66600017a71356fb9ec2bb1d902616382ab"
+          "bytes": 22196224,
+          "sha256": "3b4875218f090c1710cd83de7c21735f9e22bbc2d0eedb5560134ce6d5781a1a",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-x86_64-pc-windows-msvc-corporate.msi",
+          "sidecar_sha256": "6547f5960b44e1cf19626a6bc6015b815ee418c95655fa8af6a71243d7c8ae1d",
+          "github_digest": "sha256:3b4875218f090c1710cd83de7c21735f9e22bbc2d0eedb5560134ce6d5781a1a"
         },
         {
           "path": "ND-300/Windows/x64/Portable/CLI/ZIP/nd300-x86_64-pc-windows-msvc.zip",
-          "bytes": 8496638,
-          "sha256": "4e7770dd85d0e8d5073e362ce7b460dabf44ffa88364bba1873e9535743084c4",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-x86_64-pc-windows-msvc.zip",
-          "sidecar_sha256": "058e1eb5e2ac21fcf3e16ab69f40058fa057a87c0a61050b86181b4496014069",
-          "github_digest": "sha256:4e7770dd85d0e8d5073e362ce7b460dabf44ffa88364bba1873e9535743084c4"
+          "bytes": 8680583,
+          "sha256": "803b5bb94645a002f0d1af90224cf01337c0fe7d64a77fd24388a290ee5fc4bd",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-x86_64-pc-windows-msvc.zip",
+          "sidecar_sha256": "2f07f335b7dae4db6fc6fb870496678afaa3f61fd7f4e29593f39987b0d36938",
+          "github_digest": "sha256:803b5bb94645a002f0d1af90224cf01337c0fe7d64a77fd24388a290ee5fc4bd"
         },
         {
           "path": "ND-300/Windows/x64/Standard/EXE/nd300-x86_64-pc-windows-msvc-setup.exe",
-          "bytes": 6982954,
-          "sha256": "1b77053cd59c2f9adabbc4771f3300f515857fae2cfcfb26b17d5ac1d79a792c",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-x86_64-pc-windows-msvc-setup.exe",
-          "sidecar_sha256": "220e586b03f0d13f718bd6d81aa1ab67da286d92a7abc806e4c5c1a87e8e9d5f",
-          "github_digest": "sha256:1b77053cd59c2f9adabbc4771f3300f515857fae2cfcfb26b17d5ac1d79a792c"
+          "bytes": 7191408,
+          "sha256": "7759106232eb9bdb675acb86b28d6eccc1ccd2a049e20409156618b72d56f2a4",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-x86_64-pc-windows-msvc-setup.exe",
+          "sidecar_sha256": "ad9fe1492386cf6afab0dc7e7f80a74e33f9bf8c7e62971d5a287317054419f4",
+          "github_digest": "sha256:7759106232eb9bdb675acb86b28d6eccc1ccd2a049e20409156618b72d56f2a4"
         },
         {
           "path": "ND-300/Windows/x64/Standard/MSI/nd300-x86_64-pc-windows-msvc.msi",
-          "bytes": 21803008,
-          "sha256": "d99d8a9be2bad7c0684b439bb24bd2a92fc4e6ede8f0977c4d6f484410c45ccb",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-x86_64-pc-windows-msvc.msi",
-          "sidecar_sha256": "62c31f8f1c9342813063e7d4d245a847a60b537abc594892f73b83a5ce8ad0b3",
-          "github_digest": "sha256:d99d8a9be2bad7c0684b439bb24bd2a92fc4e6ede8f0977c4d6f484410c45ccb"
+          "bytes": 22188032,
+          "sha256": "500a4a52e36fde4f3e826f380cb58b1f1429dbcebccad84d015b7d27a70af97e",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-x86_64-pc-windows-msvc.msi",
+          "sidecar_sha256": "a272a5e7ea4a94fc8f0e073006d0005251b4878df4267a9b14cb260dc1a8b22e",
+          "github_digest": "sha256:500a4a52e36fde4f3e826f380cb58b1f1429dbcebccad84d015b7d27a70af97e"
         },
         {
           "path": "ND-300/macOS/Apple-Silicon/Portable/CLI/TAR.XZ/nd300-aarch64-apple-darwin.tar.xz",
-          "bytes": 5469160,
-          "sha256": "484f0bd6df4e25773cef09bc946b997b7ae162f0779a42352fa9b9116558c15b",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-aarch64-apple-darwin.tar.xz",
-          "sidecar_sha256": "df962c2da78b78f6a1c2a7e7b872f6d86997748eff13f8cee5fafef790480377",
-          "github_digest": "sha256:484f0bd6df4e25773cef09bc946b997b7ae162f0779a42352fa9b9116558c15b"
+          "bytes": 5573184,
+          "sha256": "0d533b3475ea4acfd3733c3d0759a289ca50cce126096c8a7a5aefe4a61bd002",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-aarch64-apple-darwin.tar.xz",
+          "sidecar_sha256": "79c1b1e132e15949a237fe237ecb689f5a85067ce2e785379746808c51277b2f",
+          "github_digest": "sha256:0d533b3475ea4acfd3733c3d0759a289ca50cce126096c8a7a5aefe4a61bd002"
         },
         {
           "path": "ND-300/macOS/Intel-x64/Portable/CLI/TAR.XZ/nd300-x86_64-apple-darwin.tar.xz",
-          "bytes": 6174556,
-          "sha256": "47e8ca244efa68f2cd92bd5d1dadad1546991f0297b2470c97b96dd1e6d8108b",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-x86_64-apple-darwin.tar.xz",
-          "sidecar_sha256": "1190d383f0510c8a4a86749480ea12d9f2c33966f6a7b5200c4516af054e9391",
-          "github_digest": "sha256:47e8ca244efa68f2cd92bd5d1dadad1546991f0297b2470c97b96dd1e6d8108b"
+          "bytes": 6295540,
+          "sha256": "1d3bd1347b225c75b0c2ccc7b78a705dd07e5fb3b34eba9183c98e5e985706e0",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-x86_64-apple-darwin.tar.xz",
+          "sidecar_sha256": "1e05696c030b868d27e5a678d6bea57de0d9c65485bcedc295c831a5c8f653e7",
+          "github_digest": "sha256:1d3bd1347b225c75b0c2ccc7b78a705dd07e5fb3b34eba9183c98e5e985706e0"
         },
         {
           "path": "ND-300/macOS/Universal/Standard/DMG/nd300-universal-apple-darwin.dmg",
-          "bytes": 18010461,
-          "sha256": "382dc79859184eda605b466b4e2df280ef55e24b806aec7f2684583a73e0c731",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-universal-apple-darwin.dmg",
-          "sidecar_sha256": "db581f4e50c8a4cae36c817d3ca95c9ad99f456caee325309551a2f4a402552d",
-          "github_digest": "sha256:382dc79859184eda605b466b4e2df280ef55e24b806aec7f2684583a73e0c731"
+          "bytes": 18317219,
+          "sha256": "dd31b0a5ea7bb035646d61d4ae2b419e424dc559fd9d7ed53947ab33bb9b3d0f",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-universal-apple-darwin.dmg",
+          "sidecar_sha256": "5bd112e7f4edd4788a6753483f939ac2507e249c609428092d91dcc5169cd896",
+          "github_digest": "sha256:dd31b0a5ea7bb035646d61d4ae2b419e424dc559fd9d7ed53947ab33bb9b3d0f"
         },
         {
           "path": "ND-300/macOS/Universal/Standard/PKG/nd300-universal-apple-darwin.pkg",
-          "bytes": 17635592,
-          "sha256": "d61ee851f898d53870fd1a00705771eb3383934d75bc844a9fb4be6cf96f9cff",
-          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.2.2/nd300-universal-apple-darwin.pkg",
-          "sidecar_sha256": "51bf71a677d736d85b6160d97f55d5b61fa92e1261e4c7f187d9e2c7fe81abd7",
-          "github_digest": "sha256:d61ee851f898d53870fd1a00705771eb3383934d75bc844a9fb4be6cf96f9cff"
+          "bytes": 17942630,
+          "sha256": "698b7965f9b2510aab37d4441de0dcc829d74baea04b55492d8dc2e92cbf8665",
+          "source_url": "https://github.com/QubeTX/qube-network-diagnostics/releases/download/v4.3.0/nd300-universal-apple-darwin.pkg",
+          "sidecar_sha256": "3f3e99f39f89ee9b6c25f9c13d3e0b829d34adb9409b6d00ca98be516f821e3a",
+          "github_digest": "sha256:698b7965f9b2510aab37d4441de0dcc829d74baea04b55492d8dc2e92cbf8665"
         }
       ],
       "documentation": [
         {
           "path": "ND-300/Manuals/upstream/CHANGELOG.md",
-          "sha256": "9228788cab93f8096a71cabf75a93ef838a93687a78b18666031853490b0146e",
-          "bytes": 113271
+          "sha256": "06d89e36bca325f80db57956d20f78cd80b8fba9df694edb65005288d6d71623",
+          "bytes": 114363
         },
         {
           "path": "ND-300/Manuals/upstream/HUMAN_CHANGELOG.md",
-          "sha256": "56d92e61ea8745c9670a153caf2603f02a3c27c3be703a3255d5e423fd4941ae",
-          "bytes": 87969
+          "sha256": "c88f3ed3945652baf6c751380f6a5603a489f8a26d8d34643b4532d64318a476",
+          "bytes": 88942
         },
         {
           "path": "ND-300/Manuals/upstream/LICENSE",
@@ -328,13 +328,18 @@
         },
         {
           "path": "ND-300/Manuals/upstream/README.md",
-          "sha256": "fb8b3cdabf4739676f91bcb4207b155bbba4c4324b3af29b805fb489659d7938",
-          "bytes": 46972
+          "sha256": "e1b52c83db3f26bf319b35f065e86a08236bf4bfefce75e55d40baf5aa6a3dfc",
+          "bytes": 46494
         },
         {
           "path": "ND-300/Manuals/upstream/docs/METHODOLOGY-v4.md",
           "sha256": "d62ae9d427e148be103e81daf26bdbb9b570fe4dfdb2393bb3e80b024962a19c",
           "bytes": 14269
+        },
+        {
+          "path": "ND-300/Manuals/upstream/docs/METHODOLOGY-v6.md",
+          "sha256": "da153b62d38bf623e43978f290737946b9cf68afb3854a89a9237ba7e25b3a1d",
+          "bytes": 5805
         },
         {
           "path": "ND-300/Manuals/upstream/docs/architecture-decisions.md",
@@ -393,23 +398,28 @@
         },
         {
           "path": "ND-300/Manuals/upstream/man/nd300-explain.1",
-          "sha256": "5d64f2df96a7f21c1ff13e02ae34b6eb77e86f2f7fdf5f0c9667d0538578ab7d",
-          "bytes": 8451
+          "sha256": "a9ef53a7fbf0e65a7fd2e5334228c6cb847fd924a69a2bbc6649376f5d7ee77e",
+          "bytes": 8780
         },
         {
           "path": "ND-300/Manuals/upstream/man/nd300.1",
-          "sha256": "f42bcb611069a828ed9099a612802aca551eac5dccef90b5ff0b6788fee9c707",
-          "bytes": 4691
+          "sha256": "b8eaf1a488bd7993c198e49bd4f0ee6ac991dfea42f92a99a0eefb80e56d9215",
+          "bytes": 4692
         },
         {
           "path": "ND-300/Manuals/upstream/man/speedqx.1",
-          "sha256": "c67cc3bb5e3e4c9909b30ca64f2f3f82679938302d817da1fc24a85fe2e272f6",
-          "bytes": 3231
+          "sha256": "d9e163116ea953c14c4504aa1144814058512a8f67e7896267950502ad986ec3",
+          "bytes": 3336
+        },
+        {
+          "path": "ND-300/Manuals/upstream/src/speedtest/measurement-contract-v6.json",
+          "sha256": "966f32a0d1ff05cdfe778bf677bd0a6b144803f991d0af04b1275403436a5887",
+          "bytes": 777
         },
         {
           "path": "ND-300/Manuals/RELEASE-NOTES.md",
-          "sha256": "9fff3096b2783e34dcb1e57e2c88e50be629e2155d8a7b5954dd6287a227f651",
-          "bytes": 2952
+          "sha256": "aa6ba1e46f18cbe21854c51b744838baef5e5c84d3c96998939df4ef54eaddbb",
+          "bytes": 3723
         }
       ]
     },

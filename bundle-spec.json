@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "bundle_version": "4.1.0",
+  "bundle_version": "4.2.0",
   "guide_format": "single-line",
-  "snapshot_date": "2026-12-15",
+  "snapshot_date": "2026-12-29",
   "products": [
     {
       "id": "TR-300",
@@ -37,13 +37,16 @@
     {
       "id": "ND-300",
       "repo": "QubeTX/qube-network-diagnostics",
-      "tag": "v4.2.2",
-      "commit": "1796ed2d25e5a590a76852f70f379f6b9ffff70a",
+      "tag": "v4.3.0",
+      "commit": "11f156c9025909a449e97bc9b5d320f6cb4eec8f",
       "commands": [
         "nd300",
         "speedqx"
       ],
       "license": "LICENSE",
+      "extra_docs": [
+        "src/speedtest/measurement-contract-v6.json"
+      ],
       "assets": [
         "nd300-aarch64-apple-darwin.tar.xz",
         "nd300-aarch64-unknown-linux-gnu.tar.xz",

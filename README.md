@@ -1,14 +1,16 @@
 # QubeTX Offline Toolkit
 
-**Bundle 4.1.0 · December 15, 2026**
+**Bundle 4.2.0 · December 29, 2026**
 
 [Download the offline ZIP](https://github.com/QubeTX/qube-reports-executables/releases/latest/download/qubetx-offline-bundle.zip) and its [SHA-256 checksum](https://github.com/QubeTX/qube-reports-executables/releases/latest/download/qubetx-offline-bundle.zip.sha256). Copy the ZIP to the destination computer, extract it, and open **index.html** or open the folder for **TR-300**, **ND-300**, or **SD-300**. The start page works entirely offline.
 
 | Included tool | Release | Commands |
 | --- | --- | --- |
 | TR-300 machine report | [5.5.0](https://github.com/QubeTX/qube-machine-report/releases/tag/v5.5.0) | `tr300`, `report` |
-| ND-300 network diagnostics | [4.2.2](https://github.com/QubeTX/qube-network-diagnostics/releases/tag/v4.2.2) | `nd300`, `speedqx` |
+| ND-300 network diagnostics | [4.3.0](https://github.com/QubeTX/qube-network-diagnostics/releases/tag/v4.3.0) | `nd300`, `speedqx` |
 | SD-300 system diagnostics | [4.2.2](https://github.com/QubeTX/qube-system-diagnostics/releases/tag/v4.2.2) | `sd300`, plus the desktop app |
+
+See [how SpeedQX 6.2 measures speed](ND-300/Manuals/upstream/docs/METHODOLOGY-v6.md) for the rules both network commands use when providers disagree.
 
 ## Find the right file
 
