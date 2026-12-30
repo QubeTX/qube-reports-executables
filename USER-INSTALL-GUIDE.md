@@ -1,6 +1,6 @@
 # Install the QubeTX offline toolkit
 
-This December 29, 2026 snapshot contains TR-300 5.5.0, ND-300 4.3.0 with SpeedQX 4.3.0, and SD-300 4.3.0 with its desktop app. You can install any one tool independently.
+This December 30, 2026 snapshot contains TR-300 5.5.0, ND-300 4.3.1 with SpeedQX 4.3.1, and SD-300 4.3.1 with its desktop app. You can install any one tool independently.
 
 1. Download the ZIP and its checksum on a connected computer. [Check the download and extracted files](README.md#verify-the-download).
 2. Extract the whole ZIP. Open `index.html` for the local file picker, or open `TR-300/`, `ND-300/`, or `SD-300/`.
