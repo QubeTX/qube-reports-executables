@@ -1,10 +1,16 @@
 # Install the QubeTX offline toolkit
 
-This December 30, 2026 snapshot contains TR-300 5.5.0, ND-300 4.3.1 with SpeedQX 4.3.1, and SD-300 4.3.1 with its desktop app. You can install any one tool independently.
+This December 30, 2026 snapshot contains TR-300 5.5.0, ND-300 4.4.0 with SpeedQX 4.4.0, and SD-300 4.3.1 with its desktop app. You can install any one tool independently.
 
 1. Download the ZIP and its checksum on a connected computer. [Check the download and extracted files](README.md#verify-the-download).
 2. Extract the whole ZIP. Open `index.html` for the local file picker, or open `TR-300/`, `ND-300/`, or `SD-300/`.
 3. Choose the destination computer’s OS and processor. Choose an edition and format where offered. Open PowerShell on Windows or a terminal on macOS or Linux **in the folder that contains the installer or archive**. Paste the one-line command from its README and press Enter.
+
+## Network checks
+
+Run `nd300` and press Enter for the User summary or choose Technician for more detail. Configure changes display and speed-test preferences. Use `nd300 --fast` to skip the speed test. Some checks need internet access.
+
+Open `speedqx` for Quick or Deep speed tests. They can use up to 5 GB or 20 GB respectively, plus network overhead and transfers in progress. Choose Configure to review M-Lab sharing. M-Lab publishes your IP address and results if you opt in. Saved permission applies only to tests started from this menu.
 
 ## Windows
 

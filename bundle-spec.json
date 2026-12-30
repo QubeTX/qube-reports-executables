@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "bundle_version": "4.3.1",
+  "bundle_version": "4.4.0",
   "guide_format": "single-line",
   "snapshot_date": "2026-12-30",
   "products": [
@@ -37,8 +37,8 @@
     {
       "id": "ND-300",
       "repo": "QubeTX/qube-network-diagnostics",
-      "tag": "v4.3.1",
-      "commit": "0507061c31d9bf4fa1f1bd1259aa30cc140c431e",
+      "tag": "v4.4.0",
+      "commit": "ad34bde4984c302da69534741d1e06500cc0a3c1",
       "commands": [
         "nd300",
         "speedqx"

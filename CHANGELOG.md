@@ -4,6 +4,11 @@ All notable changes to the `qube-reports-executables` distribution repository ar
 
 ---
 
+## [4.4.0] - 2026-12-30
+
+- Include ND-300 and SpeedQX 4.4.0 with startup menus, direct commands and optional M-Lab sharing for SpeedQX menu tests.
+- Refresh network installers, portable archives and manuals. Keep TR-300 and report at 5.5.0 and SD-300 at 4.3.1.
+
 ## [4.3.1] - 2026-12-30
 
 - Include SD-300, ND-300 and SpeedQX 4.3.1 with matching progress and completion messages for terminal updates.

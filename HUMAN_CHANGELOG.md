@@ -4,6 +4,7 @@
 
 **Improved**
 
+- Choose a network summary, technician details or a speed test before you start. Review sharing without running a test.
 - Each update now names the tool when it starts and when it finishes, so you can tell which one succeeded or needs attention.
 
 ## December 29, 2026
