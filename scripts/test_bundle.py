@@ -64,6 +64,21 @@ class BundleVerificationTests(unittest.TestCase):
 
 
 class PlatformLayoutTests(unittest.TestCase):
+    def test_speedqx_guide_includes_local_measurement_contract(self):
+        root = Path(__file__).resolve().parents[1]
+        manifest = json.loads((root / 'bundle-manifest.json').read_bytes())
+        nd, = [p for p in manifest['products'] if p['id'] == 'ND-300']
+        documents = {doc['path'] for doc in nd['documentation']}
+        guide = 'ND-300/Manuals/upstream/docs/METHODOLOGY-v6.md'
+        self.assertIn(guide, documents)
+        text = (root / guide).read_text(encoding='utf-8')
+        contract = '../src/speedtest/measurement-contract-v6.json'
+        self.assertIn(f']({contract})', text)
+        path = posixpath.normpath(posixpath.join(posixpath.dirname(guide), contract))
+        self.assertIn(path, documents)
+        version = json.loads((root / path).read_bytes())['version']
+        self.assertIn(f'SpeedQX {version}', text.splitlines()[0])
+
     def test_every_install_option_has_one_pasteable_line(self):
         root = Path(__file__).resolve().parents[1]
         manifest = json.loads((root / 'bundle-manifest.json').read_bytes())

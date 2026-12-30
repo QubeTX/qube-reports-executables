@@ -81,6 +81,9 @@ def save_docs(product, output, folder):
     """Mirror release-tag Markdown/manuals, so core documentation works offline."""
     url = f"https://codeload.github.com/{product['repo']}/tar.gz/{product['commit']}"
     docs = []
+    required_docs = ['README.md', 'CHANGELOG.md', product['license'], *product.get('extra_docs', [])]
+    for name in required_docs:
+        safe_member(name)
     with tarfile.open(fileobj=io.BytesIO(download(url)), mode='r:gz') as archive:
         for member in archive:
             if not member.isfile():
@@ -89,7 +92,7 @@ def save_docs(product, output, folder):
             if not parts:
                 continue
             relative = PurePosixPath(*parts)
-            include = str(relative) in ['README.md', 'CHANGELOG.md', 'HUMAN_CHANGELOG.md', 'METHODOLOGY.md', product['license']]
+            include = str(relative) in required_docs or str(relative) in ['HUMAN_CHANGELOG.md', 'METHODOLOGY.md']
             include |= parts[0] == 'docs' and relative.suffix.lower() in ['.md', '.txt']
             include |= parts[0] == 'man' and relative.suffix in ['.1', '.md']
             # Operator handoffs and exploratory notes are not end-user manuals.
@@ -105,7 +108,7 @@ def save_docs(product, output, folder):
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(data)
             docs.append(dict(path=destination.relative_to(output).as_posix(), sha256=sha256(data), bytes=len(data)))
-    for required in ['README.md', 'CHANGELOG.md', product['license']]:
+    for required in required_docs:
         if not (folder / 'upstream' / required).is_file():
             raise ValueError(f"Missing {product['id']} documentation: {required}")
     return sorted(docs, key=lambda item: item['path'])

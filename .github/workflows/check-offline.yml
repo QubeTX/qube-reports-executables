@@ -1,0 +1,62 @@
+name: Check offline toolkit
+on:
+  pull_request:
+    paths:
+      - 'bundle-*.json'
+      - 'scripts/**'
+      - '*-300/**'
+      - '.github/workflows/check-offline.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    strategy:
+      matrix:
+        include:
+          - runner: windows-latest
+            arch: x64
+          - runner: windows-11-arm
+            arch: ARM64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify checksums, portable commands and MSI versions without installing
+        shell: pwsh
+        run: |
+          ./scripts/Verify-Bundle.ps1
+          $installer = New-Object -ComObject WindowsInstaller.Installer
+          $manifest = Get-Content bundle-manifest.json -Raw | ConvertFrom-Json
+          $tested = 0
+          foreach ($tool in $manifest.products) {
+            $base = "$($tool.id)/Windows/${{ matrix.arch }}"
+            if (!(Test-Path $base)) { continue }
+            $version = $tool.tag.TrimStart('v')
+            $dest = Join-Path $env:RUNNER_TEMP $tool.id
+            $zip = Get-Item "$base/Portable/CLI/ZIP/*.zip" -ErrorAction Stop
+            Expand-Archive -LiteralPath $zip.FullName -DestinationPath $dest
+            foreach ($name in $tool.commands) {
+              $exe = Join-Path $dest "$name.exe"
+              $output = & $exe --version
+              if ($LASTEXITCODE -ne 0 -or !$output.Contains($version)) { throw "Unexpected version for $name ($output)" }
+              Write-Output $output
+              $help = & $exe --help
+              if ($LASTEXITCODE -ne 0 -or !$help) { throw "Missing help for $name" }
+            }
+            foreach ($edition in 'Corporate','Standard') {
+              $msi = Get-Item "$base/$edition/MSI/*.msi" -ErrorAction Stop
+              $db = $installer.OpenDatabase($msi.FullName, 0)
+              $query = $db.OpenView('SELECT `Value` FROM `Property` WHERE `Property` = ''ProductVersion''')
+              $query.Execute()
+              $actual = $query.Fetch().StringData(1)
+              $query.Close()
+              if ([version]$actual -ne [version]$version) { throw "$msi reports $actual instead of $version" }
+              Write-Output "$msi $actual"
+            }
+            $tested++
+          }
+          if (!$tested) { throw 'No Windows tools tested' }
