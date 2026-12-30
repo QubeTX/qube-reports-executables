@@ -1,5 +1,5 @@
-## SD-300 v4.3.0
+## SD-300 v4.3.1
 
 ```sh
-(dest="$HOME/.local/opt/qubetx/sd300/4.3.0/cli" && mkdir -p "$dest" && tar -xf "./tr300-tui-x86_64-apple-darwin.tar.xz" -C "$dest" && "$dest/tr300-tui-x86_64-apple-darwin/sd300" --version)
+(dest="$HOME/.local/opt/qubetx/sd300/4.3.1/cli" && mkdir -p "$dest" && tar -xf "./tr300-tui-x86_64-apple-darwin.tar.xz" -C "$dest" && "$dest/tr300-tui-x86_64-apple-darwin/sd300" --version)
 ```
