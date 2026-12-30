@@ -1,6 +1,6 @@
 # QubeTX offline bundle release runbook
 
-Current snapshot: **4.2.0, December 29, 2026**. The bundle includes only TR-300, ND-300/SpeedQX, and SD-300. Do not add retired products to the allowlist.
+Current snapshot: **4.3.0, December 29, 2026**. The bundle includes only TR-300, ND-300/SpeedQX, and SD-300. Do not add retired products to the allowlist.
 
 ## Refresh
 

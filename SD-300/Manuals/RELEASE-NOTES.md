@@ -1,9 +1,14 @@
 ## Release Notes
 
-- Lead the User Mode terminal with a short status and next step. Overview uses the shared findings even while filtering, distinguishes incomplete checks from resource pressure, and prioritizes critical drive warnings. Keep capture metadata in the inspector and Technician header.
-- Size process columns from visible CPU, memory and PID values. Reserve a gap between columns, preserve both ends of overflow names and keep full names available for live filtering and inspection.
-- Mark focused inspectors with a labeled, high-contrast border and scroll and return shortcuts. Keep preview, filter editing and keyboard focus distinct in compact, wide, ASCII and color-free layouts.
-- Add terminal rendering regressions for missing readings, filtered findings, wide characters, large PIDs and the transition to a persistent inspector.
+- Add a read-only local and connected-share analyzer to Disk in the TUI, AppKit and Native SDK clients. Isolate metadata walks in an owned CLI process with bounded progress, mount identity checks, skip accounting, cancellation, timeout, filtering and cached navigation. Distinguish allocated and logical bytes throughout.
+- Read AppleSmartBattery cycle counts, macOS memory pressure, Linux memory stalls and Windows page-file counters. Keep utilization distinct from pressure and restrict additional memory capabilities to schema 2. Prefer active en-numbered Mac or device-backed Linux interfaces when aggregating overlapping paths.
+
+### Behind the scenes
+
+- Add matched Rust and Blood experiments outside the application, a Mac AppKit control exercise and a terminal fixture. Keep the measured faster per-interface Mac query. Link the AppKit bridge for native model tests and check legacy capability ordering. Exercise native workers, SMB and SSHFS remounts, and both Mac frontends in Actions.
+- Keep the short-lived SSHFS key in a private runner home directory and log connection failures. Record activation, metric and sidebar input state on AppKit qualification failures.
+- Verify the exact temporary directory by file identity in both Mac analyzer tests. Wait for the completed terminal filter and directory change, and report component-level failure evidence without names.
+- Upgrade the shared board and seven SHAUGHV Tasks skills to 1.11.1. Keep task history searchable and agent presence local. Open the dashboard on request or by local project preference. Handle concurrent starts across projects.
 
 ## Install SD-300 (latest)
 

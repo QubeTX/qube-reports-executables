@@ -5,6 +5,7 @@
 **Improved**
 
 - The network tools now recheck both providers when speeds differ widely and time and data allow. The included guide explains when a result is still provisional.
+- The system monitor can show which folders use the most space on a local drive or a connected share without changing any files.
 
 ## December 15, 2026
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "bundle_version": "4.2.0",
+  "bundle_version": "4.3.0",
   "snapshot_date": "2026-12-29",
   "guide_format": "single-line",
   "products": [
@@ -426,156 +426,156 @@
     {
       "id": "SD-300",
       "repo": "QubeTX/qube-system-diagnostics",
-      "tag": "v4.2.2",
-      "commit": "5cbcf2b499444ecf45ae8b9db95f176efed5d23a",
+      "tag": "v4.3.0",
+      "commit": "f09f6d351cf77a820e8e555f1af624d01501c116",
       "commands": [
         "sd300"
       ],
       "identical_aliases": {
         "tr300-tui-x86_64-pc-windows-msvc.msi": "sd300-windows-x64-global.msi"
       },
-      "release_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/tag/v4.2.2",
-      "published_at": "2026-12-15T02:19:20Z",
+      "release_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/tag/v4.3.0",
+      "published_at": "2026-12-30T03:57:35Z",
       "assets": [
         {
           "path": "SD-300/Linux/ARM64/glibc/Portable/CLI/TAR.XZ/tr300-tui-aarch64-unknown-linux-gnu.tar.xz",
-          "bytes": 1510744,
-          "sha256": "6795edf4e6f794a28be057ffa2cb93e36abfa2e62356b040313c28e4ae031fb1",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/tr300-tui-aarch64-unknown-linux-gnu.tar.xz",
-          "sidecar_sha256": "058c58c8032e385cd73e9a2807608bd93abd76b652211405bb5b64a996f22a4b",
-          "github_digest": "sha256:6795edf4e6f794a28be057ffa2cb93e36abfa2e62356b040313c28e4ae031fb1"
+          "bytes": 1559088,
+          "sha256": "365a870c9e779b681669d5e807389ad3d30c85f9501ef4ff91a059a4360292d5",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/tr300-tui-aarch64-unknown-linux-gnu.tar.xz",
+          "sidecar_sha256": "dd0e3e9f355179b5179f5545de72d52d93f3276a33e731d178ddc8e48f2e1f55",
+          "github_digest": "sha256:365a870c9e779b681669d5e807389ad3d30c85f9501ef4ff91a059a4360292d5"
         },
         {
           "path": "SD-300/Linux/ARM64/glibc/Portable/Desktop/TAR.XZ/sd300-gui-linux-gnu-arm64.tar.xz",
-          "bytes": 9949212,
-          "sha256": "77ab9e223f8a61a5510b599da2de05bb69a9292e56bd9b1424e12c7aed96aa04",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/sd300-gui-linux-gnu-arm64.tar.xz",
-          "sidecar_sha256": "bfcd65c03f863bd2cb17dee7e16eb871a03253c0a71278b7e4cf22bd2a2beb29",
-          "github_digest": "sha256:77ab9e223f8a61a5510b599da2de05bb69a9292e56bd9b1424e12c7aed96aa04"
+          "bytes": 9989008,
+          "sha256": "bb3ba70a566fa1bfdf60ec1dfad9225006752c43fc114fa28c0a40990780dadb",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/sd300-gui-linux-gnu-arm64.tar.xz",
+          "sidecar_sha256": "7bda9aa944ff8d2f0e422ff12a4a58383c72272e36f19e3d871eebc227274562",
+          "github_digest": "sha256:bb3ba70a566fa1bfdf60ec1dfad9225006752c43fc114fa28c0a40990780dadb"
         },
         {
           "path": "SD-300/Linux/x64/glibc/Portable/CLI/TAR.XZ/tr300-tui-x86_64-unknown-linux-gnu.tar.xz",
-          "bytes": 1668108,
-          "sha256": "0652b1f53d5c3c8607bf0647f5cb704f92f486b0994874b30f445c630b9def10",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/tr300-tui-x86_64-unknown-linux-gnu.tar.xz",
-          "sidecar_sha256": "73b43771dd263ee295d03917c0b20cd8139ed3c5769b11b69f9228eceb2a8fd4",
-          "github_digest": "sha256:0652b1f53d5c3c8607bf0647f5cb704f92f486b0994874b30f445c630b9def10"
+          "bytes": 1729924,
+          "sha256": "4095659ddc69db37681452d17f29566b3a12c6fb1865ddd5810da60d4015cc60",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/tr300-tui-x86_64-unknown-linux-gnu.tar.xz",
+          "sidecar_sha256": "73010cd41c219074c2752d299c4a17c316d10309838d4f281b91c9ab507f7790",
+          "github_digest": "sha256:4095659ddc69db37681452d17f29566b3a12c6fb1865ddd5810da60d4015cc60"
         },
         {
           "path": "SD-300/Linux/x64/glibc/Portable/Desktop/TAR.XZ/sd300-gui-linux-gnu-x86_64.tar.xz",
-          "bytes": 10933612,
-          "sha256": "e618ce962a625dfefeb9f924192753b3b59739c495305e837c3a6b679881abf7",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/sd300-gui-linux-gnu-x86_64.tar.xz",
-          "sidecar_sha256": "405650d0acd23f5fc5fe0cba6ff094d2ef2d26803ca87fb2b1e52b47be231035",
-          "github_digest": "sha256:e618ce962a625dfefeb9f924192753b3b59739c495305e837c3a6b679881abf7"
+          "bytes": 10966916,
+          "sha256": "3db1de79729b8934d41df63f2e84091e105f19dbdc6bb3a8d3d48f273902e0d7",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/sd300-gui-linux-gnu-x86_64.tar.xz",
+          "sidecar_sha256": "f009f1a1a99949f50258c1a7e984768549002c94ba6344148ab53f36f14b2275",
+          "github_digest": "sha256:3db1de79729b8934d41df63f2e84091e105f19dbdc6bb3a8d3d48f273902e0d7"
         },
         {
           "path": "SD-300/Linux/x64/musl/Portable/CLI/TAR.XZ/tr300-tui-x86_64-unknown-linux-musl.tar.xz",
-          "bytes": 1752644,
-          "sha256": "6a91934eaac8b2e385243fa3f658edf3ae5bd52f70b53c8fdf2566255524929f",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/tr300-tui-x86_64-unknown-linux-musl.tar.xz",
-          "sidecar_sha256": "3f7bd0465f1829bc49da8a40ef4f1172f834233163551a906860090778fd33b3",
-          "github_digest": "sha256:6a91934eaac8b2e385243fa3f658edf3ae5bd52f70b53c8fdf2566255524929f"
+          "bytes": 1815952,
+          "sha256": "3d6334d422010202dd513366441e14335584e4868612e79fae8285044b02a99c",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/tr300-tui-x86_64-unknown-linux-musl.tar.xz",
+          "sidecar_sha256": "7d8d8b7c46af16cef84e2ecf68264f178b6bf3063539a93ff3918e7da6253ebd",
+          "github_digest": "sha256:3d6334d422010202dd513366441e14335584e4868612e79fae8285044b02a99c"
         },
         {
           "path": "SD-300/Linux/x64/musl/Portable/Desktop/TAR.XZ/sd300-gui-linux-musl-x86_64.tar.xz",
-          "bytes": 11056672,
-          "sha256": "b155da152fdb5b94066e66c34fcbd83ae66de067e684ae638cdc95a98ca276bb",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/sd300-gui-linux-musl-x86_64.tar.xz",
-          "sidecar_sha256": "b07c258a0c876042ac8361db3279f71ceda7d14d011ab4973ba825f885458c97",
-          "github_digest": "sha256:b155da152fdb5b94066e66c34fcbd83ae66de067e684ae638cdc95a98ca276bb"
+          "bytes": 11100420,
+          "sha256": "a051761711cdf23a92589a71f0a3935ee81f99d7441eb2870113425628b0e91d",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/sd300-gui-linux-musl-x86_64.tar.xz",
+          "sidecar_sha256": "793850db830146bc72be3b52f149ed35e2a6219c37a4184984ad772ae39f6b00",
+          "github_digest": "sha256:a051761711cdf23a92589a71f0a3935ee81f99d7441eb2870113425628b0e91d"
         },
         {
           "path": "SD-300/Windows/x64/Corporate/EXE/sd300-windows-x64-corporate.exe",
-          "bytes": 5914578,
-          "sha256": "8012f10035834fb23b6f2895af43a4137cd0e06a7c8a7414f756da0655127e0a",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/sd300-windows-x64-corporate.exe",
-          "sidecar_sha256": "7a4ae8dd25650810c6130eb91eaf603e557493bf630631bac82be8b28e4c8d1b",
-          "github_digest": "sha256:8012f10035834fb23b6f2895af43a4137cd0e06a7c8a7414f756da0655127e0a"
+          "bytes": 6005129,
+          "sha256": "03ab03cad52d481c3ccdcd1c252b0404f9e6c891d856192b0656c87c6b3393c6",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/sd300-windows-x64-corporate.exe",
+          "sidecar_sha256": "7d527593efc1a25f0f751248034a162ee769b7102bb642bbb405bab6ba197f09",
+          "github_digest": "sha256:03ab03cad52d481c3ccdcd1c252b0404f9e6c891d856192b0656c87c6b3393c6"
         },
         {
           "path": "SD-300/Windows/x64/Corporate/MSI/sd300-windows-x64-corporate.msi",
-          "bytes": 5980160,
-          "sha256": "5f279c781f4be0b7bf9a90b62e984e975c432d64513360f16ebe506a0bbc39b3",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/sd300-windows-x64-corporate.msi",
-          "sidecar_sha256": "fd5614c09c74a31925f1d246ed716318a7d6a858746c750cf22ff3d16a0f32d4",
-          "github_digest": "sha256:5f279c781f4be0b7bf9a90b62e984e975c432d64513360f16ebe506a0bbc39b3"
+          "bytes": 6115328,
+          "sha256": "e8d1fabbcdafa0165fc7d1a65eec67d3c7da0316505cdf62d1533599644bdcb4",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/sd300-windows-x64-corporate.msi",
+          "sidecar_sha256": "1f1bbe9af0f45b8e984ed09b1853031c8996b17f8beaa364f5f880fd3aef8f20",
+          "github_digest": "sha256:e8d1fabbcdafa0165fc7d1a65eec67d3c7da0316505cdf62d1533599644bdcb4"
         },
         {
           "path": "SD-300/Windows/x64/Portable/CLI/ZIP/tr300-tui-x86_64-pc-windows-msvc.zip",
-          "bytes": 2290142,
-          "sha256": "44a7547c4960a1776bdaec83a0ba5c6682f8f1b5140588771136155ca3fa040d",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/tr300-tui-x86_64-pc-windows-msvc.zip",
-          "sidecar_sha256": "b4dba9a4cf95dc32b5f4a0b96e4cccbcc15358f4be1ab437f7e64df541552dc8",
-          "github_digest": "sha256:44a7547c4960a1776bdaec83a0ba5c6682f8f1b5140588771136155ca3fa040d"
+          "bytes": 2370067,
+          "sha256": "e8add3b5f28812b900cb0d36a20506e00a1e4852a7af304a9ad6a5d5db7c049d",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/tr300-tui-x86_64-pc-windows-msvc.zip",
+          "sidecar_sha256": "92e2cf06e187445fbc64b1ebe526d7b20e8e1c27d838dddc30da0ef0a893574d",
+          "github_digest": "sha256:e8add3b5f28812b900cb0d36a20506e00a1e4852a7af304a9ad6a5d5db7c049d"
         },
         {
           "path": "SD-300/Windows/x64/Portable/Desktop/ZIP/sd300-gui-windows-x86_64.zip",
-          "bytes": 3503393,
-          "sha256": "1a5ffb305bd63ea86c7345f0102d03546e3789d1741e02b234284aff25f7482e",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/sd300-gui-windows-x86_64.zip",
-          "sidecar_sha256": "d61480b080cec2176229bd129d5ea6f3cdd637a9289d1ed2306698d22911cd00",
-          "github_digest": "sha256:1a5ffb305bd63ea86c7345f0102d03546e3789d1741e02b234284aff25f7482e"
+          "bytes": 3559847,
+          "sha256": "a0710e153272a23d943715590c46f48b91d2406223562f757e2cd50aad290349",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/sd300-gui-windows-x86_64.zip",
+          "sidecar_sha256": "5aec5a355bcbe8cc4189c70b9d38505fc44d37646f249f6e5bbbc5128d69bcac",
+          "github_digest": "sha256:a0710e153272a23d943715590c46f48b91d2406223562f757e2cd50aad290349"
         },
         {
           "path": "SD-300/Windows/x64/Standard/EXE/sd300-windows-x64-global.exe",
-          "bytes": 5914630,
-          "sha256": "4f364c9a8354e43bcdec46aa941ad7d8211fa979600674e1ea723fa4a18a4f24",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/sd300-windows-x64-global.exe",
-          "sidecar_sha256": "dfb29fd6b1a5d2b1cec4fb980ef3c8c91f601694453a2357600810e65f7d4eb4",
-          "github_digest": "sha256:4f364c9a8354e43bcdec46aa941ad7d8211fa979600674e1ea723fa4a18a4f24"
+          "bytes": 6005196,
+          "sha256": "191d518900752f49d4022e24b418afb860091cbbd1a54c2d2f4b465f23957b82",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/sd300-windows-x64-global.exe",
+          "sidecar_sha256": "5aa5a4b54aa659bc380dce6273568030c6d5b6a5aa6db5833832cbef0a29bab7",
+          "github_digest": "sha256:191d518900752f49d4022e24b418afb860091cbbd1a54c2d2f4b465f23957b82"
         },
         {
           "path": "SD-300/Windows/x64/Standard/MSI/sd300-windows-x64-global.msi",
-          "bytes": 5980160,
-          "sha256": "f7ea6c1cc5cc4387c25831c4ed9c5e21061610ff2b00b555c5490bc4601258fc",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/sd300-windows-x64-global.msi",
-          "sidecar_sha256": "02b8c41ad5a94d910bf38223be835309202d4a84f1c6b593dcaede76b3a6122f",
-          "github_digest": "sha256:f7ea6c1cc5cc4387c25831c4ed9c5e21061610ff2b00b555c5490bc4601258fc"
+          "bytes": 6115328,
+          "sha256": "f7920b50e62d2be41f8c72017334d91e7cfa697eab10a8e11df69d93523b0b85",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/sd300-windows-x64-global.msi",
+          "sidecar_sha256": "e5a90678a7a533c364b09180e7580fb4df8f62f40e1ce58dc0fb81b4defdc3aa",
+          "github_digest": "sha256:f7920b50e62d2be41f8c72017334d91e7cfa697eab10a8e11df69d93523b0b85"
         },
         {
           "path": "SD-300/macOS/Apple-Silicon/Portable/CLI/TAR.XZ/tr300-tui-aarch64-apple-darwin.tar.xz",
-          "bytes": 1448056,
-          "sha256": "5306c87d03836e2d678f092c643267d41e91578d20a67720411ecfa0e46309ef",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/tr300-tui-aarch64-apple-darwin.tar.xz",
-          "sidecar_sha256": "ddeccf0654cba5d82378e114a82e819f0b657f46eade39ac960e3c4388b34b19",
-          "github_digest": "sha256:5306c87d03836e2d678f092c643267d41e91578d20a67720411ecfa0e46309ef"
+          "bytes": 1498628,
+          "sha256": "41c08afe191057bf080a6b39dbb5e21ba0a9545303414e2eb270852514cd3808",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/tr300-tui-aarch64-apple-darwin.tar.xz",
+          "sidecar_sha256": "0e828d53edc4aed8ae2894f8cc46b50cee2d38a13884f78ba34c754b433b3cfd",
+          "github_digest": "sha256:41c08afe191057bf080a6b39dbb5e21ba0a9545303414e2eb270852514cd3808"
         },
         {
           "path": "SD-300/macOS/Intel-x64/Portable/CLI/TAR.XZ/tr300-tui-x86_64-apple-darwin.tar.xz",
-          "bytes": 1615668,
-          "sha256": "3238cf385b7f61d7e9574cbd4140bb108ff86247da1c8e3b96da4a7391b0043a",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/tr300-tui-x86_64-apple-darwin.tar.xz",
-          "sidecar_sha256": "d44205eba168cb58197c66f2e9539cf3e159e520ad10f0ba1f8451c4e4fda182",
-          "github_digest": "sha256:3238cf385b7f61d7e9574cbd4140bb108ff86247da1c8e3b96da4a7391b0043a"
+          "bytes": 1677720,
+          "sha256": "542145b87b061000d2dc56a4b1b1df4d86220c9b5521c948aab1ca4cca0f5601",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/tr300-tui-x86_64-apple-darwin.tar.xz",
+          "sidecar_sha256": "e06e5a32e23cb69d882cbfee6accfb77494ef4718b92a9d99242063f9545177a",
+          "github_digest": "sha256:542145b87b061000d2dc56a4b1b1df4d86220c9b5521c948aab1ca4cca0f5601"
         },
         {
           "path": "SD-300/macOS/Universal/Portable/Desktop/ZIP/sd300-gui-macos-universal.zip",
-          "bytes": 3743358,
-          "sha256": "f36cbb602d583679cecb51eb23a8282c526dd3dac19333d9f93614c3c040058d",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/sd300-gui-macos-universal.zip",
-          "sidecar_sha256": "c060bdcc45a13d499cecfcb546dcb93d17e5fa43cc00bb32583912a99c07848e",
-          "github_digest": "sha256:f36cbb602d583679cecb51eb23a8282c526dd3dac19333d9f93614c3c040058d"
+          "bytes": 3843726,
+          "sha256": "738ade23d4ea25fbee629cd3c1b58d8266322daaacdc5e0c5d601b929da943e9",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/sd300-gui-macos-universal.zip",
+          "sidecar_sha256": "912b9299385d7f9bf89a977c9444504d36ffcb91e22c3ec86860ad8c5ae9aa5c",
+          "github_digest": "sha256:738ade23d4ea25fbee629cd3c1b58d8266322daaacdc5e0c5d601b929da943e9"
         },
         {
           "path": "SD-300/macOS/Universal/Standard/PKG/sd300-macos-universal.pkg",
-          "bytes": 12308779,
-          "sha256": "1e52a2f577edf3a619c0287ad51d8bc89b37fbe5f5ebf888906f67c5a0bb6956",
-          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.2.2/sd300-macos-universal.pkg",
-          "sidecar_sha256": "87cab5f43cb7a0309d3cf96fe93de5abca40809bbea422ecbe08d9a3b461d2f1",
-          "github_digest": "sha256:1e52a2f577edf3a619c0287ad51d8bc89b37fbe5f5ebf888906f67c5a0bb6956"
+          "bytes": 12737269,
+          "sha256": "95d043723575000186e2072c493955e9256ca11401964187e97c3f8e8bc85669",
+          "source_url": "https://github.com/QubeTX/qube-system-diagnostics/releases/download/v4.3.0/sd300-macos-universal.pkg",
+          "sidecar_sha256": "ff9bd637c0e69910967489772811e94bd15457a8c2a8b6c713671aedad47fd91",
+          "github_digest": "sha256:95d043723575000186e2072c493955e9256ca11401964187e97c3f8e8bc85669"
         }
       ],
       "documentation": [
         {
           "path": "SD-300/Manuals/upstream/CHANGELOG.md",
-          "sha256": "7a82315cd4785150ec46db52cc70333bc8f3a68d6b28baa24f661c18402f0487",
-          "bytes": 122943
+          "sha256": "4be14622af9751db5b08d7bdbb1a402bf2b3adde6c23d820a26ec40bb07f1c47",
+          "bytes": 125199
         },
         {
           "path": "SD-300/Manuals/upstream/HUMAN_CHANGELOG.md",
-          "sha256": "b685d5da1c98ccfd46fe4922ab628890ad9e9592136bb31000072653be5b36e8",
-          "bytes": 81309
+          "sha256": "05c5283ccd4acc5f979bb24dfdb7e66b725e3d4757bafbe7ccd7fe45db86a741",
+          "bytes": 83140
         },
         {
           "path": "SD-300/Manuals/upstream/LICENSE.md",
@@ -584,8 +584,8 @@
         },
         {
           "path": "SD-300/Manuals/upstream/README.md",
-          "sha256": "f6ac9d6b1e1781445dfde3e6982b1a583dc84c9d3db6d4ecb14477f446d71433",
-          "bytes": 26118
+          "sha256": "8fcdab782e9cfc0634521d9733ddfe1c7b366e1ef33a1bb1e5b4118475b93994",
+          "bytes": 28009
         },
         {
           "path": "SD-300/Manuals/upstream/docs/adr/0001-soak-early-exit-attribution.md",
@@ -803,9 +803,14 @@
           "bytes": 17239
         },
         {
+          "path": "SD-300/Manuals/upstream/docs/storage-and-readers.md",
+          "sha256": "a97de6176bd36166d98cb06ac8c0bc255d0ab78fe3acba73a29387a1ddc045f0",
+          "bytes": 13014
+        },
+        {
           "path": "SD-300/Manuals/RELEASE-NOTES.md",
-          "sha256": "e92cd02660b43345b3b967a7fc7e7463470b46846abab14a6a488a11422d005a",
-          "bytes": 3268
+          "sha256": "d2bcf1dc5a809490019ad9dfcd8dc79b9b8c5f62486ad59f70e4fca39f7f6c06",
+          "bytes": 4046
         }
       ]
     }

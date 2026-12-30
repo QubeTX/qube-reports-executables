@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "bundle_version": "4.2.0",
+  "bundle_version": "4.3.0",
   "guide_format": "single-line",
   "snapshot_date": "2026-12-29",
   "products": [
@@ -65,8 +65,8 @@
     {
       "id": "SD-300",
       "repo": "QubeTX/qube-system-diagnostics",
-      "tag": "v4.2.2",
-      "commit": "5cbcf2b499444ecf45ae8b9db95f176efed5d23a",
+      "tag": "v4.3.0",
+      "commit": "f09f6d351cf77a820e8e555f1af624d01501c116",
       "commands": [
         "sd300"
       ],
